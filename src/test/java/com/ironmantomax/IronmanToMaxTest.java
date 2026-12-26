@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import org.junit.Test;
 import java.lang.reflect.Proxy;
@@ -20,9 +20,9 @@ import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.widgets.Widget;
 import static org.junit.Assert.*;
-import static no.maxstien.Stock.Status.*;
+import static com.ironmantomax.Stock.Status.*;
 
-public class MaxstienTest {
+public class IronmanToMaxTest {
     private static final Guide GUIDE=new Guide();
     private static final Guide.Need SPADE=new Guide.Need(GUIDE.catalog.get("spade"),1,false);
     private static final Stock.Bag EMPTY=Stock.Bag.EMPTY;
@@ -55,7 +55,7 @@ public class MaxstienTest {
         assertTrue(SPADE.gear.matches("spade"));
         assertTrue(GUIDE.catalog.get("mask").matches("cave horror"));
         assertTrue(GUIDE.at(5).matches("x marks"));
-        assertTrue(SPADE.gear.sources.stream().anyMatch(s->s.kind.equals("Butikk") && s.text.contains("Sarah")));
+        assertTrue(SPADE.gear.sources.stream().anyMatch(s->s.kind.equals("Shop") && s.text.contains("Sarah")));
         assertTrue(SPADE.gear.sources.stream().anyMatch(s->s.kind.equals("Monster") && s.text.contains("Animated spade")));
         assertTrue(GUIDE.uses.get("spade").contains(GUIDE.at(72)));
         assertFalse(GUIDE.uses.get("spade").contains(GUIDE.at(30)));
@@ -64,26 +64,26 @@ public class MaxstienTest {
         assertEquals(UNKNOWN, Stock.NONE.check(SPADE).status);
         assertEquals(MISSING,stock(EMPTY).check(SPADE).status);
         assertTrue(stock(EMPTY).advice(GUIDE.at(5),Map.of(),false).contains("Lumbridge Swamp"));
-        assertTrue(Stock.NONE.advice(GUIDE.at(5),Map.of(),false).contains("Åpne banken"));
+        assertTrue(Stock.NONE.advice(GUIDE.at(5),Map.of(),false).contains("Open your bank"));
     }
     @Test public void bankWithdrawalAndWornEquipment() {
         assertEquals(BANK,stock(bag(952,2)).check(SPADE).status);
-        assertTrue(stock(bag(952,2)).check(SPADE).message().contains("I banken"));
+        assertTrue(stock(bag(952,2)).check(SPADE).message().contains("In bank"));
         assertEquals(HELD,new Stock(bag(952,1),EMPTY,EMPTY,false,"").check(SPADE).status);
         assertEquals(HELD,new Stock(EMPTY,bag(1359,1),null,false,"")
             .check(new Guide.Need(GUIDE.catalog.get("axe"),1,false)).status);
         assertEquals(HELD,new Stock(bag(7409,1),EMPTY,null,false,"")
             .check(new Guide.Need(GUIDE.catalog.get("saks"),1,false)).status);
-        assertTrue(new Stock(EMPTY,EMPTY,bag(952,1),false,"17:00").check(SPADE).message().contains("Sist i banken"));
+        assertTrue(new Stock(EMPTY,EMPTY,bag(952,1),false,"17:00").check(SPADE).message().contains("Last seen in bank"));
     }
     @Test public void hintsAndSharedStock() {
         Stock both=new Stock(bag(952,1),EMPTY,bag(952,6),true,"17:00");
-        assertTrue(both.check(SPADE).message().contains("I banken 6"));
+        assertTrue(both.check(SPADE).message().contains("In bank 6"));
         assertEquals("",both.advice(GUIDE.at(5),Map.of(),true));
         Stock behind=new Stock(EMPTY,EMPTY,bag(952,1),false,"17:00");
-        assertTrue(behind.advice(GUIDE.at(5),Map.of(),true).contains("Ta ut 1"));
+        assertTrue(behind.advice(GUIDE.at(5),Map.of(),true).contains("Withdraw 1"));
         String missing=stock(EMPTY).advice(GUIDE.at(5),Map.of(),false);
-        for(String part:List.of("Mangler 1","Lumbridge Swamp","Sarah","Animated spade"))
+        for(String part:List.of("Missing 1","Lumbridge Swamp","Sarah","Animated spade"))
             assertTrue(part,missing.contains(part));
         assertTrue(missing.length()<225);
         assertTrue(GUIDE.catalog.get("dx").matches("dagannoth rex"));
@@ -91,13 +91,13 @@ public class MaxstienTest {
     }
     @Test public void lastBankAndWikiAddresses() {
         Stock last=new Stock(EMPTY,EMPTY,EMPTY,false,"19:00");
-        assertTrue(last.check(SPADE).summary().contains("siste sjekk"));
+        assertTrue(last.check(SPADE).summary().contains("last check"));
         assertEquals("https://oldschool.runescape.wiki/w/Sarah%27s_Farming_shop.",Guide.wiki("Sarah's Farming shop."));
         assertEquals("https://oldschool.runescape.wiki/w/Spade#Item_spawns",Guide.wiki("Spade#Item_spawns"));
         assertTrue(GUIDE.catalog.values().stream().flatMap(g -> g.sources.stream())
             .filter(s -> s.kind.equals("Monster")).count()>=45L);
         assertTrue(GUIDE.catalog.values().stream().flatMap(g -> g.sources.stream())
-            .filter(s -> s.kind.equals("Butikk")).count()>=98L);
+            .filter(s -> s.kind.equals("Shop")).count()>=98L);
     }
     @Test public void partialToolsAndMaterials() {
         Guide.Need clay=new Guide.Need(GUIDE.catalog.get("clay"),6,false);
@@ -135,11 +135,11 @@ public class MaxstienTest {
     }
     @Test public void placeholdersEmptySlotsAndNotes() {
         Stock.Bag fake=Stock.Bag.read(new Item[]{new Item(-1,0),new Item(952,0),new Item(99001,1),
-            new Item(953,2),null},MaxstienTest::def);
+            new Item(953,2),null},IronmanToMaxTest::def);
         assertTrue(fake.usable.isEmpty());
         assertEquals(2,fake.count(SPADE.gear,true));
         assertEquals(NOTE,new Stock(fake,EMPTY,EMPTY,true,"").check(SPADE).status);
-        Stock.Bag combined=Stock.Bag.read(new Item[]{new Item(952,1),new Item(952,1)},MaxstienTest::def);
+        Stock.Bag combined=Stock.Bag.read(new Item[]{new Item(952,1),new Item(952,1)},IronmanToMaxTest::def);
         assertEquals(2,combined.count(SPADE.gear,false));
     }
     @Test public void questFinishedDoesNotRequestSpade() {
@@ -181,25 +181,25 @@ public class MaxstienTest {
         Field f=target.getClass().getDeclaredField(key);f.setAccessible(true);f.set(target,obj);
     }
     @Test public void simulateClientTicksAndChangingCharacter() throws Exception {
-        MaxstienPlugin plugin=new MaxstienPlugin();
+        IronmanToMaxPlugin plugin=new IronmanToMaxPlugin();
         inject(plugin,"client",mock(Client.class,this::nextCall));
-        inject(plugin,"settings",new MaxstienConfig(){});
+        inject(plugin,"settings",new IronmanToMaxConfig(){});
         inject(plugin,"steps",new StepStore(){
             @Override String profile(){return "local"+account;}
             @Override String read(){Progress p=new Progress();p.go(5);return p.encode();}
         });
         SwingUtilities.invokeAndWait(()->{
-            try {inject(plugin,"panel",new MaxstienPanel(GUIDE,(a,b,c)->{}));}
+            try {inject(plugin,"panel",new IronmanToMaxPanel(GUIDE,(a,b,c)->{}));}
             catch(Exception e){throw new AssertionError(e);}
         });
         GameTick tick=new GameTick();
         content.put(InventoryID.BANK,new Item[]{new Item(952,1)});
         // A stale bank container exists, but no bank widget is visible.
         plugin.onGameTick(tick);
-        assertTrue(chat.get(0).contains("Åpne banken"));
+        assertTrue(chat.get(0).contains("Open your bank"));
         open=true;pin=true;plugin.onGameTick(tick);assertEquals(1,chat.size());
         pin=false;plugin.onGameTick(tick);
-        assertTrue(chat.get(1).contains("Spade") && chat.get(1).contains("I banken"));
+        assertTrue(chat.get(1).contains("Spade") && chat.get(1).contains("In bank"));
         plugin.onGameTick(tick);plugin.onGameTick(tick);assertEquals(2,chat.size());
         content.put(InventoryID.BANK,new Item[]{new Item(952,0)});
         content.put(InventoryID.INV,new Item[]{new Item(952,1)});
@@ -210,14 +210,60 @@ public class MaxstienTest {
         assertEquals(2,chat.size()); // no warning for an item already in the backpack
         content.clear();account=12;
         plugin.onGameTick(tick);
-        assertTrue(chat.get(2).contains("Åpne banken"));
+        assertTrue(chat.get(2).contains("Open your bank"));
         open=true;plugin.onGameTick(tick);plugin.onGameTick(tick);
         assertTrue(chat.get(3).contains("Lumbridge Swamp"));
         GameStateChanged logout=new GameStateChanged();
         logout.setGameState(GameState.LOGIN_SCREEN);
         plugin.onGameStateChanged(logout);
-        Field active=MaxstienPlugin.class.getDeclaredField("play");active.setAccessible(true);
+        Field active=IronmanToMaxPlugin.class.getDeclaredField("play");active.setAccessible(true);
         assertNull(active.get(plugin));
         SwingUtilities.invokeAndWait(()->{});
+    }
+
+    @Test public void englishPluginAndCatalog() {
+        assertEquals("Ironman to Max", IronmanToMaxPlugin.class.getAnnotation(
+            net.runelite.client.plugins.PluginDescriptor.class).name());
+        assertEquals("2,376,000", Guide.fmt(2376000));
+        assertEquals("Pickaxe", GUIDE.catalog.get("pick").label);
+        assertTrue(GUIDE.at(1).matches("account type"));
+        assertTrue(GUIDE.at(102).body.contains("Sailing"));
+        assertEquals(114, GUIDE.chapters.values().stream().mapToInt(List::size).sum());
+        assertEquals(321, GUIDE.locations.size());
+        assertEquals(184, GUIDE.places.size());
+        assertTrue(GUIDE.places.get("crazy").dangerous());
+        assertFalse(GUIDE.places.get("swamp").dangerous());
+    }
+
+    @Test public void englishPackingAndMapLabels() {
+        assertEquals("Open your bank to check", Stock.NONE.check(SPADE).summary());
+        assertEquals("In bank · 2", stock(bag(952,2)).check(SPADE).summary());
+        assertEquals("Withdraw 1", stock(bag(952,2)).check(SPADE).details());
+        assertEquals("Missing 1", stock(EMPTY).check(SPADE).summary());
+        assertEquals("In inventory · 1", new Stock(bag(952,1),EMPTY,EMPTY,true,"").check(SPADE).summary());
+        assertEquals("Spawn · Lumbridge Swamp shed", SPADE.gear.sources.get(0).place.description());
+        assertEquals("Shop", SPADE.gear.sources.get(1).kind);
+        assertEquals("Monster", SPADE.gear.sources.get(2).kind);
+    }
+
+    @Test public void renamedPluginReadsPreviousProfileWithoutOverwritingIt() {
+        Map<String,String> values = new HashMap<>();
+        StepStore store = new StepStore() {
+            @Override String load(String group, String key) { return values.get(group + "/" + key); }
+        };
+        assertNull(store.read());
+        values.put("maxstien/routeV1", "1:2:1" + "0".repeat(101));
+        assertTrue(Progress.parse(store.read()).has(1));
+        Progress prior = new Progress();
+        prior.verify(1);
+        prior.go(5);
+        values.put("maxstien/routeV2", prior.encode());
+        assertTrue(Progress.parse(store.read()).auto(1));
+        assertEquals(5, Progress.parse(store.read()).step());
+        Progress current = new Progress();
+        current.go(42);
+        values.put("ironmantomax/routeV2", current.encode());
+        assertEquals(42, Progress.parse(store.read()).step());
+        assertEquals(prior.encode(), values.get("maxstien/routeV2"));
     }
 }

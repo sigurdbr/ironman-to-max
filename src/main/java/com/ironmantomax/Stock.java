@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.util.*;
 import java.util.function.IntFunction;
@@ -6,7 +6,7 @@ import net.runelite.api.Item;
 import net.runelite.api.ItemComposition;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
-import static no.maxstien.Guide.fmt;
+import static com.ironmantomax.Guide.fmt;
 
 final class Stock {
     enum Bank { UNKNOWN, OPEN, LAST_SEEN }
@@ -78,34 +78,34 @@ final class Stock {
         }
         String summary() {
             switch (status) {
-                case HELD: return (worn>0 && inventory==0?"Utstyrt":"Med deg") + " · " + fmt(inventory+worn);
-                case BANK: return (state==Bank.OPEN?"I banken":"Sist i banken") + " · " + fmt(stored);
-                case NOTE: return "Bytt banknote til vare";
-                case UNKNOWN: return "Åpne banken for å sjekke";
-                default: return "Mangler " + fmt(missing) + (state==Bank.LAST_SEEN?" ved siste sjekk":"");
+                case HELD: return (worn==0?"In inventory":inventory==0?"Equipped":"On hand") + " · " + fmt(inventory+worn);
+                case BANK: return (state==Bank.OPEN?"In bank":"Last seen in bank") + " · " + fmt(stored);
+                case NOTE: return "Unnote at a bank";
+                case UNKNOWN: return "Open your bank to check";
+                default: return "Missing " + fmt(missing) + (state==Bank.LAST_SEEN?" at last check":"");
             }
         }
         String details() {
             List<String> parts = new ArrayList<>();
-            if (inventory>0) parts.add("Sekk " + fmt(inventory));
-            if (worn>0) parts.add("Utstyr " + fmt(worn));
-            if (stored>0 && status!=Status.BANK) parts.add((state==Bank.OPEN?"Bank ":"Sist i bank ")+fmt(stored));
-            if (take>0) parts.add("Ta ut " + fmt(take));
-            if (notes>0) parts.add("Notert " + fmt(notes) + " (må byttes)");
+            if (inventory>0) parts.add("Inventory " + fmt(inventory));
+            if (worn>0) parts.add("Equipped " + fmt(worn));
+            if (stored>0 && status!=Status.BANK) parts.add((state==Bank.OPEN?"Bank ":"Last bank count ")+fmt(stored));
+            if (take>0) parts.add("Withdraw " + fmt(take));
+            if (notes>0) parts.add("Noted " + fmt(notes) + " (unnote first)");
             return String.join("  ·  ",parts);
         }
         String message() {
             String text = need.gear.label + " – " + summary();
             if (status==Status.HELD && stored>0)
-                text += (state==Bank.OPEN ? ". I banken " : ". Sist i banken ") + fmt(stored);
-            if (take>0) text += ". Ta ut " + fmt(take);
-            if (notes>0 && status!=Status.HELD) text += ". Notert " + fmt(notes);
+                text += (state==Bank.OPEN ? ". In bank " : ". Last seen in bank ") + fmt(stored);
+            if (take>0) text += ". Withdraw " + fmt(take);
+            if (notes>0 && status!=Status.HELD) text += ". Noted " + fmt(notes);
             if (status==Status.MISSING) {
                 text += ". " + need.gear.hint;
                 for (Guide.Source s:need.gear.sources) {
                     if (!s.kind.equals("Monster") || s.article.equals(need.gear.wiki) ||
                         s.article.contains("#") || Guide.folded(text).contains(Guide.folded(s.article))) continue;
-                    String extra=" Monster: " + s.article + ".";
+                    String extra=" Dropped by " + s.article + ".";
                     if (text.length()+extra.length()<=205) text+=extra;
                     break;
                 }
@@ -135,8 +135,8 @@ final class Stock {
             }
         }
         if (leaving && (selected==null || (selected.take==0 && selected.notes==0))) return "";
-        if (first==null) return spare==null ? "" : "Valgfritt · " + spare.message();
-        if (selected==null) return "Pakket · " + first.message();
-        return selected.message() + (pending>1 ? "  (+"+(pending-1)+" i lista)" : "");
+        if (first==null) return spare==null ? "" : "Optional · " + spare.message();
+        if (selected==null) return "Packed · " + first.message();
+        return selected.message() + (pending>1 ? "  (+"+(pending-1)+" more on list)" : "");
     }
 }

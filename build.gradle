@@ -2,8 +2,8 @@ plugins {
     id 'java'
 }
 
-group = 'no.maxstien'
-version = '2.0.0'
+group = 'com.ironmantomax'
+version = '2.1.0'
 repositories {
     maven {
         url = 'https://repo.runelite.net'
@@ -29,16 +29,16 @@ test {
 }
 tasks.register('run', JavaExec) {
     group = 'application'
-    description = 'Starter RuneLite i utviklermodus med Maxstien'
+    description = 'Launches RuneLite in developer mode with Ironman to Max'
     classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'no.maxstien.StartMaxstien'
+    mainClass = 'com.ironmantomax.StartIronmanToMax'
     jvmArgs '-ea'
     args '--developer-mode'
 }
 tasks.register('preview', JavaExec) {
     group = 'verification'
     dependsOn testClasses
-    mainClass = 'no.maxstien.Preview'
+    mainClass = 'com.ironmantomax.Preview'
     classpath = sourceSets.test.runtimeClasspath
     systemProperty 'java.awt.headless', 'true'
 }

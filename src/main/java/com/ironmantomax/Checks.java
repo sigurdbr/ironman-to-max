@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.util.*;
 import net.runelite.api.Client;
@@ -42,13 +42,13 @@ final class Checks {
             active.put(step.no,set);
         }
         define();
-        if(rules.size()!=Guide.LAST) throw new IllegalStateException("Ufullstendig rute");
+        if(rules.size()!=Guide.LAST) throw new IllegalStateException("Incomplete route");
         Set<Quest> unique=new LinkedHashSet<>();
         for(Set<Quest> qs:active.values()) unique.addAll(qs);
         scan=List.copyOf(unique);
     }
     private Checks at(int id) {
-        if(id!=rules.size()+1) throw new IllegalArgumentException("Steg "+id);
+        if(id!=rules.size()+1) throw new IllegalArgumentException("Step "+id);
         rules.put(id,new ArrayList<>()); cursor=id;
         return this;
     }
@@ -62,9 +62,9 @@ final class Checks {
         active.get(cursor).add(q);
         return add(f->{
             QuestState state=f.quests.get(q);
-            String status=state==null?" · leser…":state==QuestState.IN_PROGRESS?" · pågår":"";
+            String status=state==null?" · checking…":state==QuestState.IN_PROGRESS?" · in progress":"";
             return new Result(state==QuestState.FINISHED || (start && state==QuestState.IN_PROGRESS),
-                (start?"Startet ":"")+q.getName()+status);
+                (start?"Start ":"")+q.getName()+status);
         });
     }
     private Checks level(Skill s,int goal) { return add(f->count(s.getName(),f.levels.getOrDefault(s,0),goal)); }
@@ -84,13 +84,13 @@ final class Checks {
         Guide.Need n=new Guide.Need(g,qty,false);
         return add(f->{
             for(Quest q:consumedBy) if(f.quests.get(q)==QuestState.FINISHED)
-                return new Result(true,g.label+" · oppdrag ferdig");
+                return new Result(true,g.label+" · quest complete");
             Stock.Check c=f.stock.check(n);
             return new Result(c.inventory+c.worn+c.stored>=qty,g.label+" × "+qty+" · "+c.summary());
         });
     }
     private Checks maxed() {
-        return add(f->count("Ferdigheter på 99",Arrays.stream(Skill.values())
+        return add(f->count("Skills at 99",Arrays.stream(Skill.values())
             .filter(s->f.levels.getOrDefault(s,0)>=99).count(),Skill.values().length));
     }
     private static final int[] HOUSES={VarPlayerID.BIRDHOUSE_TRANSMIT_A,VarPlayerID.BIRDHOUSE_TRANSMIT_B,
@@ -126,16 +126,16 @@ final class Checks {
         return false;
     }
     private void define() {
-        at(1).flag(IRONMAN,"Ironman-konto").quests(LEARNING_THE_ROPES);
+        at(1).flag(IRONMAN,"Ironman account").quests(LEARNING_THE_ROPES);
         at(2).start(COOKS_ASSISTANT).start(RUNE_MYSTERIES).start(THE_RESTLESS_GHOST)
             .item("egg",1,COOKS_ASSISTANT).item("milk",1,COOKS_ASSISTANT).item("flour",1,COOKS_ASSISTANT)
             .item("chicken",1,DRUIDIC_RITUAL).item("beef",1,DRUIDIC_RITUAL).item("rat",1,DRUIDIC_RITUAL);
         at(3).quests(SHEEP_SHEARER,COOKS_ASSISTANT).start(X_MARKS_THE_SPOT);
         at(4).quests(THE_RESTLESS_GHOST).start(RUNE_MYSTERIES).item("spade",1,X_MARKS_THE_SPOT);
         at(5).quests(X_MARKS_THE_SPOT);
-        at(6).flag(VM_NATHIS_REWARD_GIVEN,"Belønning fra Orlando Smith");
-        at(7).flag(SOS_EMOTE_FLAP,"Etasje 1 · Flap").flag(SOS_EMOTE_DOH,"Etasje 2 · Slap Head")
-            .flag(SOS_EMOTE_IDEA,"Etasje 3 · Idea");
+        at(6).flag(VM_NATHIS_REWARD_GIVEN,"Reward from Orlando Smith");
+        at(7).flag(SOS_EMOTE_FLAP,"Floor 1 · Flap").flag(SOS_EMOTE_DOH,"Floor 2 · Slap Head")
+            .flag(SOS_EMOTE_IDEA,"Floor 3 · Idea");
         at(8).quests(DADDYS_HOME);
         at(9).quests(GERTRUDES_CAT,DEMON_SLAYER,ROMEO__JULIET,RUNE_MYSTERIES);
         at(10).quests(DORICS_QUEST);
@@ -156,24 +156,24 @@ final class Checks {
         at(25).quests(PRIEST_IN_PERIL,NATURE_SPIRIT);
         at(26).quests(GOBLIN_DIPLOMACY,LOST_CITY,MURDER_MYSTERY,MISTHALIN_MYSTERY);
         at(27).quests(FAIRYTALE_I__GROWING_PAINS);
-        at(28).start(FAIRYTALE_II__CURE_A_QUEEN).flag(FAIRYRING_PERMISSION,"Tillatelse til fairy rings");
+        at(28).start(FAIRYTALE_II__CURE_A_QUEEN).flag(FAIRYRING_PERMISSION,"Fairy ring access");
         at(29).quests(RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST,RECIPE_FOR_DISASTER__WARTFACE__BENTNOZE);
         at(30).quests(THE_GARDEN_OF_DEATH);
         at(31).quests(BLACK_KNIGHTS_FORTRESS,JUNGLE_POTION,RECRUITMENT_DRIVE).level(HERBLORE,10);
         at(32).quests(THE_DIG_SITE);
         at(33).flag(VM_DIGSITE_SYMBOL_ANC,"Ancient symbol").flag(VM_DIGSITE_SYMBOL_OLD,"Old symbol")
-            .flag(VM_DIGSITE_COIN_SENN,"Mynt · Senntisten").flag(VM_DIGSITE_COIN_SARA,"Mynt · Saradomin")
+            .flag(VM_DIGSITE_COIN_SENN,"Senntisten coin").flag(VM_DIGSITE_COIN_SARA,"Saradomin coin")
             .flag(VM_DIGSITE_POTTERY,"Pottery");
         at(34).quests(MERLINS_CRYSTAL,MAKING_HISTORY,SHIELD_OF_ARRAV).value(VM_KUDOS,"Kudos",100);
         at(35).quests(BONE_VOYAGE);
-        at(36).level(CONSTRUCTION,25).level(CRAFTING,8).add(f->count("Fuglehus med frø",
+        at(36).level(CONSTRUCTION,25).level(CRAFTING,8).add(f->count("Seeded birdhouses",
             Arrays.stream(HOUSES).map(id->f.read(-id)).filter(n->n>0 && n<=27 && n%3==0).count(),4));
         at(37).item("compost",1);
-        at(38).level(FARMING,9).add(f->new Result(f.read(HERB_CROP)>0,"Urter i felt ved Falador, Catherby, Ardougne eller Hosidius"));
-        at(39).level(FARMING,23).add(f->new Result(f.read(BIRD_RUN)>0,"Fire fuglehus registrert"))
-            .add(f->new Result(f.read(SEA_CROP)>0,"Begge tangfelt plantet ved Fossil Island"));
+        at(38).level(FARMING,9).add(f->new Result(f.read(HERB_CROP)>0,"Herbs planted at Falador, Catherby, Ardougne or Hosidius"));
+        at(39).level(FARMING,23).add(f->new Result(f.read(BIRD_RUN)>0,"Four birdhouses recorded"))
+            .add(f->new Result(f.read(SEA_CROP)>0,"Both seaweed patches planted at Fossil Island"));
         at(40).quests(GARDEN_OF_TRANQUILLITY,CREATURE_OF_FENKENSTRAIN).level(FARMING,34);
-        at(41).level(FARMING,45).flag(FARMGUILD_CONTRACT_COUNT,"Levert minst én kontrakt");
+        at(41).level(FARMING,45).flag(FARMGUILD_CONTRACT_COUNT,"One or more contracts completed");
         at(42).level(FARMING,65);
         at(43).quests(HOLY_GRAIL);
         at(44).quests(DRAGON_SLAYER_I);
@@ -206,10 +206,10 @@ final class Checks {
         at(71).quests(FALLEN_FROM_GRACE);
         at(72).quests(LUNAR_DIPLOMACY);
         at(73).item("dragonD",1);
-        at(74).level(SLAYER,50).value(SLAYER_TASKS_COMPLETED,"Oppgaver på rad",10);
+        at(74).level(SLAYER,50).value(SLAYER_TASKS_COMPLETED,"Task streak",10);
         at(75).quests(SINS_OF_THE_FATHER);
         at(76).quests(CABIN_FEVER).level(SLAYER,58).add(f->new Result(owns(f.stock,"mask",0)
-            || owns(f.stock,"facemask",4164),"Black mask eller Slayer helmet"));
+            || owns(f.stock,"facemask",4164),"Black mask or slayer helmet"));
         at(77).quests(DESERT_TREASURE_I).level(MAGIC,70);
         at(78).quests(KINGS_RANSOM).level(PRAYER,70).level(DEFENCE,70).value(KR_KNIGHTWAVES_STATE,"Knight Waves",8);
         at(79).quests(REGICIDE,ROVING_ELVES);
@@ -221,7 +221,7 @@ final class Checks {
         at(85).quests(MONKEY_MADNESS_II);
         at(86).level(RANGED,85);
         at(87).quests(DRAGON_SLAYER_II);
-        at(88).flag(COLLECTION_BOSSES_GAUNTLET_COMPLETED,"Minst én Gauntlet");
+        at(88).flag(COLLECTION_BOSSES_GAUNTLET_COMPLETED,"One or more Gauntlet completions");
         at(89).level(CONSTRUCTION,83);
         at(90).flag(LUMBRIDGE_DIARY_MEDIUM_COMPLETE,"Lumbridge Medium")
             .flag(ARDOUGNE_DIARY_MEDIUM_COMPLETE,"Ardougne Medium").flag(KOUREND_DIARY_HARD_COMPLETE,"Kourend Hard")

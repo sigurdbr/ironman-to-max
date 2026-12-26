@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import com.google.inject.Provides;
 import javax.inject.Inject;
@@ -24,16 +24,16 @@ import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
 
-@PluginDescriptor(name="Maxstien", description="Norwegian Ironman guide with progression checks, bank-aware lists and item locations",
-    tags={"ironman","items","bank","guide","quests","norsk"})
-public final class MaxstienPlugin extends Plugin {
-    static final String GROUP="maxstien";
+@PluginDescriptor(name="Ironman to Max", description="Follow an Ironman route to the max cape with progress checks, bank tracking and item locations",
+    tags={"ironman","guide","bank","items","quests","map","max","skills"})
+public final class IronmanToMaxPlugin extends Plugin {
+    static final String GROUP="ironmantomax";
     private static final DateTimeFormatter TIME=DateTimeFormatter.ofPattern("HH:mm");
     @Inject private Client client;
     @Inject private ClientThread clientThread;
     @Inject private ClientToolbar toolbar;
     @Inject private StepStore steps;
-    @Inject private MaxstienConfig settings;
+    @Inject private IronmanToMaxConfig settings;
 
     @Inject private WorldMapPointManager points;
     @Inject private OverlayManager overlays;
@@ -41,7 +41,7 @@ public final class MaxstienPlugin extends Plugin {
     private final Checks checks=new Checks(guide);
     private volatile RouteMap map;
     private final BankMarks marks=new BankMarks();
-    private volatile MaxstienPanel panel;
+    private volatile IronmanToMaxPanel panel;
     private NavigationButton nav;
 
     // Accessed only on RuneLite's client thread. Replaced on every login and world hop.
@@ -73,17 +73,17 @@ public final class MaxstienPlugin extends Plugin {
         Stock stock() { return new Stock(bag,worn,bank,inBank,checked); }
     }
 
-    @Provides MaxstienConfig config(ConfigManager manager) {
-        return manager.getConfig(MaxstienConfig.class);
+    @Provides IronmanToMaxConfig config(ConfigManager manager) {
+        return manager.getConfig(IronmanToMaxConfig.class);
     }
 
     @Override protected void startUp() {
-        MaxstienPanel p=new MaxstienPanel(guide,this::command);
+        IronmanToMaxPanel p=new IronmanToMaxPanel(guide,this::command);
         map=new RouteMap(client,points);
         overlays.add(map);
         overlays.add(marks);
         panel=p;
-        nav=NavigationButton.builder().tooltip("Maxstien").icon(MaxstienPanel.icon())
+        nav=NavigationButton.builder().tooltip("Ironman to Max").icon(IronmanToMaxPanel.icon())
             .priority(6).panel(p).build();
         toolbar.addNavigation(nav);
     }
@@ -104,7 +104,7 @@ public final class MaxstienPlugin extends Plugin {
     }
 
     private void publish(View view) {
-        MaxstienPanel p=panel;
+        IronmanToMaxPanel p=panel;
         if (p!=null) SwingUtilities.invokeLater(() -> { if (panel==p) p.updateView(view); });
     }
 
@@ -232,7 +232,7 @@ public final class MaxstienPlugin extends Plugin {
                 updateQuests(p);
                 p.refresh=true;
                 if(settings.tips()) client.addChatMessage(ChatMessageType.GAMEMESSAGE,"",
-                    "[Maxstien] Steg "+was+" bekreftet. Neste steg er "+p.route.step()+" · "+guide.at(p.route.step()).title,"");
+                    "[Ironman to Max] Step "+was+" verified. Next step "+p.route.step()+" · "+guide.at(p.route.step()).title,"");
             }
         }
         if(changed || inspect) {
@@ -246,7 +246,7 @@ public final class MaxstienPlugin extends Plugin {
             if(!distance.equals(p.bearing)) {
                 p.bearing=distance;
                 if(!changed) {
-                    MaxstienPanel ui=panel;
+                    IronmanToMaxPanel ui=panel;
                     int session=p.number;
                     Target current=p.target;
                     if(ui!=null) SwingUtilities.invokeLater(()->{
@@ -306,10 +306,10 @@ public final class MaxstienPlugin extends Plugin {
         if (p.route.has(step.no) && !manual) return;
         String info=p.stock().advice(step,p.quests,leaving);
         if(p.route.step()==5 && p.values.getOrDefault(net.runelite.api.gameval.VarbitID.CLUEQUEST,0)==6
-            && p.bank!=null && p.bank.usable.containsKey(23071)) info="Ancient casket · hent kisten i banken og lever til Veos.";
+            && p.bank!=null && p.bank.usable.containsKey(23071)) info="Ancient casket · Withdraw it from the bank and take it to Veos.";
         if (info.isEmpty() && !manual) return;
-        if (info.isEmpty()) info="Ingen flere varer i denne pakkelista.";
-        String msg="[Maxstien "+step.no+"] "+info;
+        if (info.isEmpty()) info="No more items on this packing list.";
+        String msg="[Ironman to Max "+step.no+"] "+info;
         // This adds a local game message. Nothing is typed or sent to other players.
         client.addChatMessage(ChatMessageType.GAMEMESSAGE,"",msg.length()>245 ? msg.substring(0,242)+"..." : msg,"");
         p.lastChat=p.ticks;
@@ -335,7 +335,7 @@ public final class MaxstienPlugin extends Plugin {
                 point(p);
                 RouteMap layer=map;
                 if(layer!=null && p.target!=null && target!=Target.RESUME && !layer.focus())
-                    client.addChatMessage(ChatMessageType.GAMEMESSAGE,"","[Maxstien] Åpne riktig område på verdenskartet. "+p.target.place.description(),"");
+                    client.addChatMessage(ChatMessageType.GAMEMESSAGE,"","[Ironman to Max] Open the matching area on the world map. "+p.target.place.description(),"");
                 emit(p);
                 return;
             }

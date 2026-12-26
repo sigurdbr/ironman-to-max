@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.util.BitSet;
 

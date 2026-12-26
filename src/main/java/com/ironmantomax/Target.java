@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
@@ -31,19 +31,19 @@ final class Target {
             return null;
         String key,title;
         switch(facts.read(CLUEQUEST)) {
-            case 0: case 1: key="veos"; title="Snakk med Veos"; break;
-            case 2: key="bobdig"; title="Grav 1 av 4"; break;
-            case 3: key="castledig"; title="Grav 2 av 4"; break;
-            case 4: key="draydig"; title="Grav 3 av 4"; break;
-            case 5: key="martindig"; title="Grav 4 av 4"; break;
+            case 0: case 1: key="veos"; title="Talk to Veos"; break;
+            case 2: key="bobdig"; title="Dig 1 of 4"; break;
+            case 3: key="castledig"; title="Dig 2 of 4"; break;
+            case 4: key="draydig"; title="Dig 3 of 4"; break;
+            case 5: key="martindig"; title="Dig 4 of 4"; break;
             case 6:
                 int chest=net.runelite.api.gameval.ItemID.CLUEQUEST_CASKET;
                 if(!facts.stock.bag.usable.containsKey(chest)) {
                     if(facts.stock.bank!=null && facts.stock.bank.usable.containsKey(chest)) return null;
-                    key="martindig"; title="Grav opp kisten igjen"; break;
+                    key="martindig"; title="Dig up the casket again"; break;
                 }
-                key="veosend"; title="Til Veos i Port Sarim"; break;
-            case 7: key="veosend"; title="Snakk med Veos"; break;
+                key="veosend"; title="Return to Veos in Port Sarim"; break;
+            case 7: key="veosend"; title="Talk to Veos"; break;
             default: return null;
         }
         return new Target(guide.places.get(key),title,null,null,false);
@@ -88,13 +88,13 @@ final class Target {
     String distance(WorldPoint from) {
         if(from==null) return "";
         WorldPoint to=place.point;
-        if((to.getY()>6400)!=(from.getY()>6400)) return "Annet kartområde";
-        if(from.getPlane()!=to.getPlane()) return "Målet er på nivå "+to.getPlane();
+        if((to.getY()>6400)!=(from.getY()>6400)) return "Different map area";
+        if(from.getPlane()!=to.getPlane()) return "Target is on plane "+to.getPlane();
         int dx=to.getX()-from.getX(),dy=to.getY()-from.getY();
         int n=from.distanceTo(to);
-        if(n<2) return "Ved markøren";
-        String[] dir={"nord","nordøst","øst","sørøst","sør","sørvest","vest","nordvest"};
+        if(n<2) return "At the marker";
+        String[] dir={"north","northeast","east","southeast","south","southwest","west","northwest"};
         int index=Math.floorMod((int)Math.round(Math.atan2(dx,dy)*4/Math.PI),8);
-        return n+" ruter mot "+dir[index];
+        return n+" tiles "+dir[index];
     }
 }

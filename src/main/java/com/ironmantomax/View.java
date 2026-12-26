@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;

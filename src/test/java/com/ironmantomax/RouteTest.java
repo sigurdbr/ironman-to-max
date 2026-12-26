@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.lang.reflect.Proxy;
 import java.util.*;
@@ -153,7 +153,7 @@ public class RouteTest {
         map.select(auto());map.select(auto());
         assertEquals(1,owned.size());
         assertTrue(owned.get(0).isJumpOnClick());assertTrue(owned.get(0).isSnapToEdge());
-        assertEquals("Ved markøren",auto().distance(owned.get(0).getWorldPoint()));
+        assertEquals("At the marker",auto().distance(owned.get(0).getWorldPoint()));
         map.select(Target.selected(DATA.locations.get(1),DATA.at(5)));
         assertEquals(1,owned.size());assertEquals(new WorldPoint(3038,3292,0),owned.get(0).getWorldPoint());
         map.select(null);map.select(null);assertTrue(owned.isEmpty());

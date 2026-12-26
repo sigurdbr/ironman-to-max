@@ -1,0 +1,291 @@
+spade	Spade	952	Pick one up in the Lumbridge Swamp shed or buy one from Sarah south of Falador for 3 gp on a members’ world.	Spade
+coins	Coins / GP	995	The first three floors of the Stronghold of Security in Barbarian Village give 10,000 gp in total. Later, sell stolen goods or use High Alchemy.	Coins
+egg	Egg	1944	Pick one up in the chicken coop north of Lumbridge, east of the river.	Egg
+milk	Bucket of milk	1927	Use an empty bucket on the dairy cow in the pen northeast of Lumbridge.	Bucket of milk
+flour	Pot of flour	1933	Take grain from the field northwest of Lumbridge to the top of the mill. Fill the hopper, operate the controls and use a pot on the bin downstairs.	Pot of flour
+pot	Pot	1931	Check the kitchen table in Lumbridge Castle or buy one at the general store.	Pot
+bucket	Bucket	1925	Buy one at Lumbridge General Store or pick one up in the castle cellar.	Bucket
+chicken	Raw chicken	2138	Kill a chicken at the farm north of Lumbridge. Keep the meat raw.	Raw chicken
+beef	Raw beef	2132	Kill a cow in the pen northeast of Lumbridge. Keep the beef raw.	Raw beef
+rat	Raw rat meat	2134	Kill a giant rat in Lumbridge Swamp. Small rats do not drop this meat.	Raw rat meat
+bear	Raw bear meat	2136	Kill a bear in the woods north of Falador towards Ice Mountain and Taverley.	Raw bear meat
+shears	Shears	1735	Buy a pair at Lumbridge General Store or check Fred the Farmer’s house northwest of the castle.	Shears
+wool	Ball of wool	1759	Shear sheep at Fred’s farm. Spin the wool one floor above the Lumbridge Castle kitchen.	Ball of wool
+onion	Onion	1957	Pick one at Fred’s farm northwest of Lumbridge or in the field near Rimmington.	Onion
+talisman	Air talisman	1438	Start Rune Mysteries with Duke Horacio in Lumbridge Castle. Take the talisman to Sedridor in the Wizards’ Tower basement.	Air talisman
+ghost	Ghostspeak amulet	552,4250	Start The Restless Ghost, then talk to Father Urhney in the hut in western Lumbridge Swamp.	Ghostspeak amulet
+wine	Jug of wine	1993	Buy cheap wine from Fortunato in Draynor market. Drinking it lowers Attack.	Jug of wine
+cake	Cake	1891	Steal from the bakery stalls in East Ardougne at 5 Thieving. Other food works for healing.	Cake
+logs	Logs	1511	Chop regular trees just outside Lumbridge Castle.	Logs
+axe	Axe	1351,1349,1353,1361,1355,1357,1359,6739,13241,20011,23279,23673,23675,13242,25066,25371,25378,28196,28199,28202,28205,28208,28211,28214,28217,28220,28223,28226,30347,30348,30352	Buy a bronze axe from Bob south of Lumbridge Castle. Use a better woodcutting axe if available.	Axe
+pick	Pickaxe	1265,1267,1269,1273,1271,1275,11920,12797,13243,20014,23680,23682,12297,13244,23276,23677,25063,25369,25376,30345,30346,30351	Use your Tutorial Island pickaxe or buy a bronze pickaxe from Nurmof in the Dwarven Mine. Better pickaxes count too.	Pickaxe
+hammer	Hammer	2347	Buy one at Lumbridge General Store. Special hammers only work for some activities.	Hammer
+chisel	Chisel	1755	Buy one at Lumbridge General Store or the crafting shop in Al Kharid.	Chisel
+saw	Saw	8794	Buy a regular saw for quests from the sawmill operator northeast of Varrock.	Saw
+knife	Knife	946	Check the crate behind Bob’s axe shop in Lumbridge or buy one from Shantay south of Al Kharid.	Knife
+tinder	Tinderbox	590	Keep the one from Tutorial Island or buy one at a general store such as Lumbridge.	Tinderbox
+rope	Rope	954	Buy from Ned in Draynor Village. He also accepts four balls of wool per rope.	Rope
+plank	Plank	960	Take regular logs and 100 gp per log to the sawmill northeast of Varrock. Planks also spawn near Port Khazard.	Plank
+cloth	Bolt of cloth	8790	Buy from the sawmill operator northeast of Varrock for 650 gp each.	Bolt of cloth
+nails	Nails	4819,4820,1539,4821,4822,4823,4824	Buy bronze, iron or steel nails at the sawmill northeast of Varrock. Bring spares in case some bend.	Nails
+steelNails	Steel nails	1539	Buy at the sawmill northeast of Varrock or smith one steel bar into 15 nails.	Steel nails
+sardine	Raw sardine	327	Buy from Gerrant in Port Sarim or fish with a rod and bait on the Draynor coast at 5 Fishing.	Raw sardine
+leaf	Doogle leaves	1573	Pick them up just south of Gertrude’s house west of Varrock.	Doogle leaves
+bones	Bones	526	Collect regular bones from chickens or cows north of Lumbridge for Traiborn.	Bones
+air	Air rune	556	Buy from Aubury in southeast Varrock or Betty in Port Sarim.	Air rune
+mind	Mind rune	558	Buy from Aubury in Varrock. A mind rune also spawns in Lumbridge Castle.	Mind rune
+water	Water rune	555	Buy from Aubury in southeast Varrock or Betty in Port Sarim.	Water rune
+earth	Earth rune	557	Buy from Aubury in southeast Varrock or Betty in Port Sarim.	Earth rune
+fire	Fire rune	554	Buy from Aubury in Varrock or Betty in Port Sarim. A fire staff covers spells but quests may require actual runes.	Fire rune
+chaos	Chaos rune	562	Buy from Aubury in Varrock or craft at Guardians of the Rift from 35 Runecraft.	Chaos rune
+death	Death rune	560	Buy from Aubury or trade an adult cat for death runes in West Ardougne.	Death rune
+blood	Blood rune	565	Buy at the Wizards’ Guild in Yanille or craft in Arceuus from 77 Runecraft.	Blood rune
+nature	Nature rune	561	Craft at Guardians of the Rift from 44 Runecraft or buy at the Wizards’ Guild in Yanille.	Nature rune
+law	Law rune	563	Craft on Entrana from 54 Runecraft after Troll Stronghold. Several rune shops also sell them.	Law rune
+astral	Astral rune	9075	Buy from Baba Yaga on Lunar Isle or craft at the Astral Altar after Lunar Diplomacy.	Astral rune
+clay	Clay	434	Mine clay southwest of Varrock from 1 Mining. Keep it dry for Doric.	Clay
+copper	Copper ore	436	Mine southeast of Varrock or in the southeast of Lumbridge Swamp.	Copper ore
+iron	Iron ore	440	Mine southeast of Varrock from 15 Mining or check Drogo’s stock in the Dwarven Mine.	Iron ore
+cheese	Cheese	1985	Buy at the Port Sarim food shop or check the table in the Witch’s House.	Cheese
+gloves	Leather gloves	1059	Check the house south of Edgeville bank or buy at the Varrock clothes shop.	Leather gloves
+boots	Leather boots	1061	Try the Varrock clothes shop or the tool rack in the Varrock Museum cleaning area.	Leather boots
+pie	Redberry pie	2325	Mix flour and water into pastry dough, line a pie dish, add redberries and bake at 10 Cooking. Pick berries southeast of Varrock.	Redberry pie
+ironbar	Iron bar	2351	Smelt iron ore from 15 Smithing. Bars also spawn west of the Graveyard of Shadows in the Wilderness. Beware of PvP.	Iron bar
+steelbar	Steel bar	2353	Smelt one iron ore with two coal from 30 Smithing. The Blast Furnace uses less coal.	Steel bar
+bronze	Bronze bar	2349	Smelt one copper ore with one tin ore at a furnace such as Lumbridge.	Bronze bar
+newt	Eye of newt	221	Buy from Betty at the Port Sarim rune shop or Jatix in Taverley.	Eye of newt
+burnt	Burnt meat	2146	Cook raw beef or raw rat meat, then use the cooked meat on the heat again.	Burnt meat
+tail	Rat’s tail	300	Start Witch’s Potion, then kill a small rat in Rimmington.	Rat's tail
+feather	Feather	314	Kill chickens near Lumbridge or buy feather packs at the Port Sarim fishing shop.	Feather
+pass	Shantay pass	1854	Buy from Shantay at the southern end of Al Kharid before entering the desert.	Shantay pass
+shirt	Desert shirt	1833	Buy from Shantay by the desert gate in southern Al Kharid.	Desert shirt
+robe	Desert robe	1835	Buy from Shantay at the desert entrance south of Al Kharid.	Desert robe
+dboots	Desert boots	1837	Buy from Shantay south of Al Kharid. White desert boots are part of the disguise.	Desert boots
+skin	Waterskin	1823,1825,1827,1829	Buy full waterskins from Shantay or fill them at a water source. Empty ones do not count.	Waterskin(4)
+paste	Swamp paste	1941	Buy at the Port Khazard general store south of Ardougne or from Trader Stan’s crew at a charter ship.	Swamp paste
+waterbucket	Bucket of water	1929	Fill each empty bucket at a well, fountain or sink.	Bucket of water
+dwell	Dwellberries	2126	Pick in McGrubor’s Wood west of Seers’ Village. Squeeze through the loose railings to the north.	Dwellberries
+dust	Chocolate dust	1975	Use a knife on a chocolate bar from the Port Sarim food shop.	Chocolate dust
+snape	Snape grass	231	Pick on the peninsula west of the Crafting Guild near the hobgoblins or grow in allotments from 61 Farming.	Snape grass
+silk	Silk	950	Steal from the East Ardougne silk stall at 20 Thieving. Wait before selling it back.	Silk
+net	Small fishing net	303	Buy from Gerrant at the Port Sarim fishing shop or check with the fishing tutor in Lumbridge.	Small fishing net
+ess	Rune / pure essence	1436,7936	After Rune Mysteries, ask Aubury in Varrock to teleport you to the mine. Rune and pure essence both count here.	Rune essence
+silver	Silver bar	2355	Smelt silver ore at 20 Smithing. Find the ore in Al Kharid mine.	Silver bar
+sickle	Silver sickle	2961	Use a silver bar and sickle mould at a furnace at 18 Crafting. Dommik in Al Kharid sells the mould.	Silver sickle
+sickleb	Silver sickle (b)	2963	Have a silver sickle blessed during Nature Spirit. Bless replacements at the Nature Grotto.	Silver sickle (b)
+dramen	Dramen staff	772	During Lost City, kill zombies in Entrana Dungeon for an axe. Cut a branch from the Dramen Tree and use a knife on it.	Dramen staff
+secs	Secateurs	5329	Buy from Sarah at the farm south of Falador or another Farming shop.	Secateurs
+magicsecs	Magic secateurs	7409	Enchant secateurs in the Nature Grotto during Fairytale I. For replacements, visit Malignius Mortifer south of Falador.	Magic secateurs
+ale	Greenman’s ale	1909	Buy from the bartender at the Yanille pub.	Greenman's ale
+tomato	Rotten tomato	2518	Buy from the crate near the pillory in Varrock square.	Rotten tomato
+blast	Dirty blast	7497	Mix your own fruit blast with a cocktail shaker in the Grand Tree, then add ashes from a campfire. Premade drinks will not work.	Dirty blast
+ashes	Ashes	592	Wait for a log fire to burn out and collect the regular ashes.	Ashes
+cabbage	Cabbage	1965	Pick a regular cabbage from the field south of Falador for Black Knights’ Fortress.	Cabbage
+ironhelm	Iron med helm	1137	Buy from Peksa in Barbarian Village or smith one from an iron bar.	Iron med helm
+chain	Bronze chainbody	1103	Buy from Wayne in southern Falador or smith one from three bronze bars.	Bronze chainbody
+pestle	Pestle and mortar	233	Buy from Jatix in Taverley or a Herblore shop in Kourend.	Pestle and mortar
+tea	Cup of tea	712	Buy from the tea stall in eastern Varrock or steal a cup at 5 Thieving.	Cup of tea
+opal	Uncut opal	1625	Pan for finds at the Digsite with a panning tray. Later, mine gem rocks in Shilo Village.	Uncut opal
+vial	Vial	229	Buy at the Taverley Herblore shop or blow one from molten glass.	Vial
+vodka	Vodka	2015	Buy at the bar in the Grand Tree in the Gnome Stronghold.	Vodka
+marr	Marrentill potion (unf)	93	Add clean marrentill to a vial of water from 5 Herblore.	Marrentill potion (unf)
+glass	Molten glass	1775	Use a bucket of sand and soda ash at a furnace. Buy both from Trader Stan’s crew at a charter port.	Molten glass
+pipe	Glassblowing pipe	1785	Pick one up in the house by the Entrana furnace or buy from a charter trader.	Glassblowing pipe
+clock	Clockwork	8792	Use one steel bar per clockwork on crafting table 2 in your house workshop. Reuse the clockworks.	Clockwork
+seed	Barley seed	5305	Buy from Olivia at Draynor market. Other cheap hop seeds also work in birdhouses.	Barley seed
+pine	Pineapple	2114	Buy from charter traders or pick from plants on Karamja west of Brimhaven.	Pineapple
+ash	Volcanic ash	21622	Mine ash piles by the volcano on Fossil Island from 22 Mining.	Volcanic ash
+compost	Ultracompost	21483	Add 25 volcanic ash to a full bin of finished supercompost. Use buckets to collect it.	Ultracompost
+rake	Rake	5341	Buy at a Farming shop such as Sarah’s south of Falador. Check a Tool Leprechaun too.	Rake
+dibber	Seed dibber	5343	Buy from Sarah at the farm south of Falador or retrieve one from a Tool Leprechaun.	Seed dibber
+trowel	Gardening trowel	5325	Buy from Sarah south of Falador. Check a Tool Leprechaun too.	Gardening trowel
+can	Watering can	5331,5333,5334,5335,5336,5337,5338,5339,5340	Buy a watering can at a Farming shop and fill it at a water source.	Watering can
+spore	Seaweed spore	21490	Pick up spores near the two underwater patches off Fossil Island.	Seaweed spore
+helmet	Fishbowl helmet	7534	Take an empty fishbowl to Murphy in Port Khazard during the Pirate Pete part of Recipe for Disaster.	Fishbowl helmet
+dive	Diving apparatus	7535,21723	Ask Murphy on the Port Khazard dock for diving gear during Pirate Pete’s subquest.	Diving apparatus
+secateursTool	Bottomless compost bucket	22994,22997	A rare reward from Hespori in the Farming Guild. Regular buckets also work.	Bottomless compost bucket
+excal	Excalibur	35	Get the sword from the Lady of the Lake in Taverley during Merlin’s Crystal. She can replace a lost sword.	Excalibur
+shield	Anti-dragon shield	1540	Start Dragon Slayer I with 32 quest points. Ask Duke Horacio in Lumbridge Castle for the shield.	Anti-dragon shield
+silkhammer	Wizard’s mind bomb	1907	Buy from the bartender at the Rising Sun Inn in Falador. Save it for the map piece.	Wizard's mind bomb
+lobster	Lobster pot	301	Buy at the Port Sarim fishing shop or from Harry in Catherby.	Lobster pot
+bowl	Unfired bowl	1791	Shape soft clay on a potter’s wheel at 8 Crafting, for example in Barbarian Village. Leave the bowl unfired.	Unfired bowl
+key	Dusty key	1590	Kill the jailer in southern Taverley Dungeon. Unlock the cell and ask Velrak about places to explore.	Dusty key
+dbones	Dragon bones	536	Fight blue dragons from a safe spot in Taverley Dungeon. Bring an anti-dragon shield.	Dragon bones
+cross	Dorgeshuun crossbow	8880	Buy from Nardok in Dorgesh-Kaan after The Lost Tribe. You need 28 Ranged to wield it.	Dorgeshuun crossbow
+bolt	Bone bolts	8882	Nardok sells cheap ammunition for the Dorgeshuun crossbow after The Lost Tribe.	Bone bolts
+ppot	Prayer potion	139,141,143,2434	Add ranarr to a vial of water and mix in snape grass at 38 Herblore. Each vial with at least one dose counts once.	Prayer potion
+anti	Antipoison	175,177,179,181,183,185,2446,2448	Mix unicorn horn dust into an unfinished marrentill potion at 5 Herblore. Superantipoison also counts.	Antipoison
+monkey	Monkey bones	3183,3166	Kill a monkey on Karamja near Musa Point. A monkey corpse also works.	Monkey bones
+amulet	M’speak amulet	4021	Bring a mould, gold and monkey dentures to Zooknock during Monkey Madness I. Use the local furnace and string the amulet with wool.	M'speak amulet
+gree	Karamjan monkey greegree	4031	Give Zooknock a monkey talisman and monkey bones from Karamja in Ape Atoll Dungeon.	Karamjan monkey greegree
+scim	Dragon scimitar	4587,20000	Buy from Daga on Ape Atoll for 100,000 gp after Monkey Madness I.	Dragon scimitar
+rod	Fly fishing rod	309,22844	Buy from Gerrant in Port Sarim or Harry in Catherby.	Fly fishing rod
+bait	Fishing bait	313	Buy at the Port Sarim or Catherby fishing shop. Use with a regular fishing rod.	Fishing bait
+fishrod	Fishing rod	307,22846	Buy at the Port Sarim or Catherby fishing shop.	Fishing rod
+coal	Coal	453	Mine in the Mining Guild or Motherlode Mine, or buy from Ordan at the Blast Furnace.	Coal
+staff	Staff of fire	1387,1393,1401,3053,3054,11787,11789,11998,12000,21198	Buy at Zaff’s shop on Varrock square. Several staves supply fire runes for spells.	Staff of fire
+mithaxe	Mithril axe	1355	Buy at the Woodcutting Guild or kill tree spirits in the Enchanted Valley via fairy ring BKQ.	Mithril axe
+polished	Polished buttons	10496	Find buttons while cleaning finds in Varrock Museum. Click the buttons to polish them at 3 Crafting.	Polished buttons
+hard	Hard leather	1743	Take cowhide and coins to Ellis in Al Kharid and select hard leather.	Hard leather
+ectot	Ecto-token	4278	Worship at the Ectofuntus north of Port Phasmatys with bonemeal and buckets of slime. Talk to a ghost disciple.	Ecto-token
+holy	Holy symbol	1718	Cast a silver bar in a holy mould, string the symbol with wool and ask Brother Jered to bless it at 31 Prayer.	Holy symbol
+guam	Guam leaf	249	Clean grimy guam from monster drops at 3 Herblore or grow guam at 9 Farming.	Guam leaf
+vw	Vial of water	227	Buy at the Taverley Herblore shop or fill an empty vial at a water source.	Vial of water
+fishbowl	Fishbowl	6667	Blow molten glass into an empty fishbowl with a glassblowing pipe at 42 Crafting.	Empty fishbowl
+cod	Raw cod	341	Use a big fishing net in Catherby from 23 Fishing or try the Port Sarim fishing shop.	Raw cod
+bread	Bread	2309	Buy at the Port Sarim food shop or bake bread dough on a range.	Bread
+needle	Needle	1733	Buy from Dommik at the Al Kharid crafting shop or try the crafting shop in Rimmington.	Needle
+thread	Thread	1734	Buy from Dommik in Al Kharid. Use with a needle.	Thread
+bellows	Ogre bellows	2871	Search the chest in Rantz’s cave in Feldip Hills during Big Chompy Bird Hunting.	Ogre bellows
+ogrebow	Ogre bow	2883	Get the bow from Rantz in southeast Feldip Hills during Big Chompy Bird Hunting.	Ogre bow
+stew	Stew	2003	Buy at the Seers’ Village pub or cook a bowl of water, cooked meat and a potato on a range.	Stew
+silverlight	Silverlight	2402	Get the sword from Sir Prysin in Varrock Palace during Demon Slayer. He can replace it if lost.	Silverlight
+chompy	Raw chompy	2876	Use inflated toads as bait in Feldip Hills. Shoot a chompy with an ogre bow and ogre arrows.	Raw chompy
+ninja	Ninja monkey greegree	4024,4025	Take ninja monkey bones from Ape Atoll and a monkey talisman to Zooknock.	Ninja monkey greegree
+gorilla	Gorilla greegree	4026,4027,4028	Give Zooknock gorilla bones from a Monkey Guard and a monkey talisman.	Gorilla greegree
+zombie	Zombie monkey greegree	4029,4030	Take bones from a zombie monkey in Ape Atoll Dungeon and a monkey talisman to Zooknock.	Zombie monkey greegree
+machete	Machete	975,6313,6315,6317	Buy at the Karamja General Store near Tai Bwo Wannai or in Shilo Village.	Machete
+cream	Pot of cream	2130	Buy from the Culinaromancer’s Chest in Lumbridge Castle cellar or churn a bucket of milk.	Pot of cream
+corn	Sweetcorn	5986	Grow in an allotment from 20 Farming or buy from the Lumbridge cellar chest after enough Recipe for Disaster subquests.	Sweetcorn
+bootsclimb	Climbing boots	3105	Buy from Tenzing west of Burthorpe once you progress far enough in Death Plateau.	Climbing boots
+yew	Yew logs	1515	Chop yew trees from 60 Woodcutting, for example behind Varrock Palace. Save some for the balloon route.	Yew logs
+magiclogs	Magic logs	1513	Chop magic trees at 75 Woodcutting or try Wintertodt and nature implings.	Magic logs
+lock	Lockpick	1523	Buy from Martin Thwait in the Rogues’ Den at 50 Agility and Thieving or pickpocket rogues. Bring several for Desert Treasure.	Lockpick
+gold	Gold bar	2357	Smelt gold ore from 40 Smithing or use rewards from Family Crest.	Gold bar
+garlic	Garlic	1550	Search the cupboard upstairs in Morgan’s house in Draynor Village.	Garlic
+charcoal	Charcoal	973	Buy at the general store in Shilo Village or Tai Bwo Wannai.	Charcoal
+bonebar	Barcrawl card	455	Ask a barbarian guard at the Barbarian Outpost entrance about Alfred Grimhand’s Barcrawl.	Barcrawl card
+barrows	Barrows gloves	7462	Finish Recipe for Disaster and buy from the Culinaromancer’s Chest in Lumbridge Castle cellar.	Barrows gloves
+sand	Bucket of sand	1783	Buy from charter traders, fill buckets at the Yanille sandpit or process sandstone with Drew.	Bucket of sand
+soda	Soda ash	1781	Buy from charter traders or cook seaweed on a range. One giant seaweed yields six soda ash.	Soda ash
+giant	Giant seaweed	21504	After Bone Voyage, plant seaweed spores in the underwater patches off Fossil Island from 23 Farming.	Giant seaweed
+oak	Oak plank	8778	Take oak logs to the sawmill northeast of Varrock. Each plank costs 250 gp.	Oak plank
+teak	Teak plank	8780	Take teak logs and 500 gp per log to the sawmill northeast of Varrock.	Teak plank
+mahog	Mahogany plank	8782	Take mahogany logs and 1,500 gp per log to the sawmill northeast of Varrock.	Mahogany plank
+fur	Dark kebbit fur	10115	Rent a falcon at Piscatoris Falconry and catch dark kebbits at 57 Hunter. Bank the fur for Wyrmscraig.	Dark kebbit fur
+dashing	Dashing kebbit fur	10127	Catch dashing kebbits at Piscatoris Falconry from 69 Hunter.	Dashing kebbit fur
+runeD	Rune defender	8850	Show each defender to Kamfreena in the Warriors’ Guild. Keep killing cyclopes upstairs until you get rune.	Rune defender
+dragonD	Dragon defender	12954,19722	Show a rune defender to Lorelai in the Warriors’ Guild basement and kill cyclopes there.	Dragon defender
+token	Warrior guild token	8851	Use a full metal armour set on the Warriors’ Guild animator. Steel is cheap.	Warrior guild token
+witch	Witchwood icon	8923	Buy from a Slayer Master. Wear it around your neck when fighting cave horrors on Mos Le’Harmless.	Witchwood icon
+light	Light source (lit)	36,33,32,4531,4534,4539,4550,4702,9065,20720,29777	Buy a candle at the Catherby candle shop and light it with a tinderbox. A lit bullseye lantern is safer.	Light sources
+mask	Black mask	8901,8903,8905,8907,8909,8911,8913,8915,8917,8919,8921,11774,11775,11776,11777,11778,11779,11780,11781,11782,11783,11784,25266,25267,25268,25269,25270,25271,25272,25273,25274,25275,25276,26771,26772,26773,26774,26775,26776,26777,26778,26779,26780,26781	Kill cave horrors on Mos Le’Harmless after Cabin Fever at 58 Slayer. Bring a witchwood icon and a light source.	Black mask
+facemask	Face mask or slayer helmet	4164,11864,11865,19639,19641,19643,19645,19647,19649,21264,21266,21888,21890,23073,23075,24370,24444,25177,25179,25181,25183,25185,25187,25189,25191,25898,25900,25902,25904,25906,25908,25910,25912,25914,26674,26675,26676,26677,26678,26679,26680,26681,26682,26683,26684,29816,29818,29820,29822,33066,33068,33070,33072,33338,33340,33439,33441,33443,33445,33447,33449	Buy a face mask from a Slayer Master before fighting dust devils. A slayer helmet offers the same protection.	Facemask
+dart	Bronze dart	806	After The Tourist Trap, smith bronze bars into dart tips and add feathers. Other cheap thrown weapons also work.	Bronze dart
+bow	Shortbow	841	Buy from Lowe in Varrock. For Underground Pass, bring a regular bow and compatible arrows.	Shortbow
+arrow	Bronze arrow	882	Buy from Lowe in Varrock or add bronze arrowtips to headless arrows. Other regular arrows often work.	Bronze arrow
+catalytic	Catalytic talisman	26798	Try the Rewards Guardian at Guardians of the Rift or follow Thorgel’s shopping list instead.	Catalytic talisman
+trap	Box trap	10008	Buy at the Hunter shop in Yanille or Nardah. Complete Eagles’ Peak before using box traps.	Box trap
+chin	Red chinchompa	10034	Catch with box traps in Feldip Hills from 63 Hunter. You can lose the entire stack on death.	Red chinchompa
+cseed	Cadantine seed	5301	Get seeds from Farming contracts, Master Farmers or Slayer. Save one for Song of the Elves.	Cadantine seed
+runeBar	Runite bar	2363	Trade rune platelegs at the nest on top of Aldarin’s windmill. Scavvo in the Champions’ Guild sells the legs for 64,000 gp.	Runite bar
+lime	Limestone brick	3420	Chisel limestone at 12 Crafting or buy from the stonemason in Keldagrim.	Limestone brick
+ranged	Black d’hide body	2503	Craft from three black dragon leathers at 84 Crafting. Other good Ranged gear works too.	Black d'hide body
+stewspicy	Spicy stew	7479	Collect coloured spices from hell-rats in Edgeville after Evil Dave’s subquest. Use orange spice for Construction.	Spicy stew
+csaw	Crystal saw	9625	Use the small crystal seed from The Eyes of Glouphrie on the singing bowl in Brimstail’s cave.	Crystal saw
+super	Super energy	3016,3018,3020,3022	Add mort myre fungus to an unfinished avantoe potion at 52 Herblore. Each vial counts once.	Super energy
+ashs	Ash sanctifier	25781	Claim the Kourend & Kebos Hard reward from Elise and charge it with death runes.	Ash sanctifier
+bonecrusher	Bonecrusher	13116	Collect from a ghost disciple at the Ectofuntus after Morytania Hard. Charge with ecto-tokens.	Bonecrusher
+nests	Crushed nest	6693	Crush empty bird nests from birdhouses with a pestle and mortar.	Crushed nest
+flax	Toadflax	2998	Grow from 38 Farming or spend points at Brimhaven Agility Arena. Clean the herb before use.	Toadflax
+barbrod	Barbarian rod	11323	Search under Otto Godblessed’s bed south of the Barbarian Outpost during Barbarian Training.	Barbarian rod
+karam	Karambwan vessel	3157	Get one from Lubufu during Tai Bwo Wannai Trio or buy from Tiadeche afterwards.	Karambwan vessel
+pure	Pure essence	7936	Mine in the rune essence mine at 30 Mining on a members’ world or collect from Slayer drops.	Pure essence
+daeyalt	Daeyalt essence	24704	After Sins of the Father, mine daeyalt shards in Darkmeyer at 60 Mining and trade them for essence.	Daeyalt essence
+duel	Ring of dueling	2552,2554,2556,2558,2560,2562,2564,2566	Make an emerald ring at 27 Crafting and cast Lvl-2 Enchant at 27 Magic. Each ring counts once.	Ring of dueling
+shards	Blessed bone shards	29381	Mine calcified rocks in Cam Torum or bless and chisel bones at the exposed altar in Teomat.	Blessed bone shards
+sunwine	Jug of sunfire wine	29382	Add sunfire splinters from sunlight antelopes to a jug of wine. Bless the wine before using it at the libation bowl.	Jug of sunfire wine
+goldore	Gold ore	444	Buy from Ordan at the Blast Furnace in Keldagrim or mine gold from 40 Mining.	Gold ore
+goldglove	Goldsmith gauntlets	776	Take the steel gauntlets from Family Crest to Avan in Al Kharid mine for enchanting.	Goldsmith gauntlets
+ice	Ice gloves	1580	Kill the Ice Queen inside White Wolf Mountain. Bring a pickaxe and 50 Mining for access.	Ice gloves
+broad	Broad arrowheads	11874	Buy packs from a Slayer Master. Unlock Broader Fletching before making the arrows.	Broad arrowheads
+shaft	Headless arrow	53	Cut logs into arrow shafts with a knife, then add feathers.	Headless arrow
+harpoon	Harpoon	311	Buy from Gerrant in Port Sarim or Harry in Catherby.	Harpoon
+max	Max cape or variant	13280,13329,13331,13333,13335,13337,13342,20447,20760,21186,21284,21285,21289,21776,21780,21784,21898,21916,24133,24134,24135,24232,24233,24234,24238,24242,24246,24855,27361,27363,27365,28830,28902,28906,33496,33498,33532,33533,34625,34629	Once all 24 skills reach 99, take 2,376,000 gp, an axe and a pickaxe to Mac west of the Warriors’ Guild.	Max cape
+saks	Secateurs or magic secateurs	5329,7409	Buy secateurs from Sarah south of Falador or pick up a pair in the ruins during The Garden of Death. Magic secateurs also work.	Secateurs
+mherb	Marrentill	251	Clean grimy marrentill at 5 Herblore. Suqah on Lunar Isle can drop the herb.	Marrentill
+lantern	Bullseye lantern	4548,4550	Fit a molten glass lens into a bullseye lantern frame. Fill it with lamp oil at the chemist in Rimmington.	Bullseye lantern
+banana	Banana	1963	Pick at the banana plantation west of the Musa Point boat on Karamja or look on Ape Atoll.	Banana
+cosmic	Cosmic rune	564	Craft at the Cosmic Altar in southern Zanaris from 27 Runecraft or buy from Lundail’s Arena-side Rune Shop in the Wilderness.	Cosmic rune
+ivandis	Ivandis flail	22398	Make this weapon during A Taste of Hope.	Ivandis flail
+ruby	Ruby	1603	Use a chisel on an uncut ruby at 34 Crafting. Shilo Village is a good source of gems.	Ruby
+opals	Opal or uncut opal	1625,1609	Pan in the river at the Digsite or mine gem rocks in Shilo Village.	Opal
+apple	Cooking apple	1955	Check the table in the Cooks’ Guild west of Varrock or pick from your own apple trees.	Cooking apple
+lemon	Lemon	2102	Buy from Hudo in the Grand Tree or from charter traders.	Lemon
+orange	Orange	2108	Buy from Hudo in the Grand Tree or a charter trader. Grow your own from 39 Farming.	Orange
+spice	Spice	2007	Buy from the spice stall in Ardougne or the Grand Tree food shop.	Spice
+breadm	Bucket of slime	4286	Fill an empty bucket at the slime pool below the Ectofuntus.	Bucket of slime
+redberry	Redberries	1951	Pick from bushes near the mine southeast of Varrock or buy at the Port Sarim food shop.	Redberries
+dye	Purple dye	1773	Mix red dye with blue dye. Aggie in Draynor makes the dyes for coins and ingredients.	Purple dye
+swamptar	Swamp tar	1939	Collect from the ground in Lumbridge Swamp. You can also use it with clean guam for tick manipulation.	Swamp tar
+potato	Potato	1942	Pick from the field just northeast of the Lumbridge farms.	Potato
+crank	Cannonball mould	4,27012	Get an ammo mould from Nulodion through Dwarf Cannon. A double ammo mould also works.	Ammo mould
+digsite	Digsite pendant	11190,11191,11192,11193,11194	Clean finds in Varrock Museum until you find a clean necklace. Show it to an archaeologist, then cast Lvl-3 Enchant on a ruby necklace.	Digsite pendant
+clue	Clue scroll or casket	23067,23068,23069,23070,23071	Start X Marks the Spot with Veos in the Lumbridge pub. The scroll changes as you progress.	X Marks the Spot
+slay	Enchanted gem	4155	Buy from a Slayer Master such as Turael in Burthorpe.	Enchanted gem
+kb	Raw karambwanji	3150	Use a small fishing net in the lake south of Tai Bwo Wannai from 5 Fishing.	Raw karambwanji
+needle2	Abyssal needle	26813	Search the Rewards Guardian at Guardians of the Rift or spend abyssal pearls at Temple Supplies.	Abyssal needle
+brush	Specimen brush	670	Pickpocket a digsite workman during The Dig Site. At Varrock Museum, check the tool rack in the cleaning room.	Specimen brush
+jar	Specimen jar	669	Check sacks at the Digsite or collect during the quest. Use the Varrock Museum rack when cleaning finds.	Specimen jar
+trowel2	Trowel	676	Collect at the Digsite or pickpocket a digsite workman. At the museum, check the tool rack.	Trowel
+red	Red dye	1763	Take three redberries and 5 gp to Aggie in Draynor.	Red dye
+yellow	Yellow dye	1765	Take two onions and 5 gp to Aggie in Draynor.	Yellow dye
+blue	Blue dye	1767	Take two woad leaves and 5 gp to Aggie in Draynor.	Blue dye
+orangeD	Orange dye	1769	Mix red and yellow dye. Aggie in Draynor makes the base colours.	Orange dye
+gob	Goblin mail	288	Search crates in Goblin Village north of Falador or kill goblins.	Goblin mail
+crystal	Crystal key	989	Combine the tooth and loop halves of a key from monster drops to open the crystal chest in Taverley.	Crystal key
+bark	Bark	3239	Cut hollow trees in the Haunted Woods at 45 Woodcutting.	Bark
+yewbow	Yew shortbow	857	Fletch from yew logs and a bow string at 65 Fletching. A stronger bow can work for Temple of Ikov.	Yew shortbow
+limp	Limpwurt root	225	Grow in a flower patch at 26 Farming or kill hill giants in Edgeville Dungeon.	Limpwurt root
+gems	Uncut sapphire	1623	Mine gem rocks in Shilo Village or collect gems while mining other rocks.	Uncut sapphire
+ring	Ring of visibility	4657	Get the ring from Rasolo after retrieving his gilded cross during Desert Treasure I.	Ring of visibility
+silverpot	Silver pot	4658,4660,4662,4664,4666	After speaking to Malak during Desert Treasure I, take a silver bar to Ruantun in Draynor Sewers.	Silver pot
+cakeTin	Cake tin	1887	Buy at a food shop or the chest under Lumbridge Castle after the Recipe for Disaster introduction.	Cake tin
+spit	Iron spit	7225	Smith one from an iron bar at 17 Smithing or buy at a Hunter shop.	Iron spit
+dough	Bread dough	2307	Mix a pot of flour with water and choose bread dough. Wait until the quest asks you to bake it.	Bread dough
+mallet	Rock hammer	4162	Buy from a Slayer Master. Use it to finish off gargoyles.	Rock hammer
+lure	Fishing explosive	6660	Buy from a Slayer Master to wake the Kraken without attacking each tentacle separately.	Fishing explosive
+mith	Mithril bar	2359	Smelt mithril ore with coal at 50 Smithing. The Blast Furnace uses less coal.	Mithril bar
+amu	Amulet mould	1595	Buy from Dommik at the Al Kharid crafting shop.	Amulet mould
+antifire	Antifire potion	2452,2454,2456,2458	Add dragon scale dust to an unfinished lantadyme potion at 69 Herblore. Each vial counts once.	Antifire potion
+pot2	Supercompost	6034	Fill an empty compost bin with 15 pineapples and close it. Collect the finished compost with buckets.	Supercompost
+jwater	Jug of water	1937	Buy an empty jug from a general store and fill it at a sink or other water source.	Jug of water
+olog	Oak logs	1521	Chop oak trees near Draynor or outside Varrock from 15 Woodcutting.	Oak logs
+rawwool	Wool	1737	Shear sheep near Lumbridge. Keep the wool unspun.	Wool
+sword	Sword for the lighthouse	1277,1279,1281,1283,1285,1287,1289,1291,1293,1295,1297,1299,1301,1303	Buy from the Varrock Swordshop south of the square or smith a bronze sword. Most regular swords and longswords work.	Bronze shortsword
+spiked	Spiked boots	3107	Take climbing boots and an iron bar to Dunstan in Burthorpe after Death Plateau.	Spiked boots
+head	Kharidian headpiece	4591	Buy from Ali Morrisane in Al Kharid before heading to Pollnivneach.	Kharidian headpiece
+beer	Beer	1917	Buy from Ali the Barman in Pollnivneach or at a pub in Varrock.	Beer
+sun	Sunfire splinters	28924	Catch sunlight antelopes in Varlamore from 72 Hunter. Add the splinters to wine to make sunfire wine.	Sunfire splinters
+grapes	Grapes	1987	Buy from the Lumbridge Castle cellar chest after completing Recipe for Disaster subquests.	Grapes
+rscim	Rune scimitar	1333,23330,23332,23334	Kill Zamorak warriors in Ourania Cave with Magic from behind the lava vents. Fire giants at Baxtorian Falls also drop it.	Rune scimitar
+rax	Rune axe	1359	Buy from Perry in the Woodcutting Guild or kill tree spirits via fairy ring BKQ.	Rune axe
+dx	Dragon axe	6739,25378,30352	Try the Dagannoth Kings in Waterbirth Island Dungeon or the rare axe reward at Wintertodt.	Dragon axe
+rpick	Rune pickaxe	1275	Buy from Nurmof in the Dwarven Mine near Ice Mountain. Use it from 41 Mining.	Rune pickaxe
+dpick	Dragon pickaxe	11920,12797,23677,25376,30351	Kill the Kalphite Queen or try an ore pack from Volcanic Mine. Wilderness bosses carry a PvP risk.	Dragon pickaxe
+rcb	Rune crossbow	9185,26486	The Crazy archaeologist in the Wilderness can drop two at once. You can also use runite limbs, a yew stock and a crossbow string.	Rune crossbow
+whip	Abyssal whip	4151,12773,12774	Kill abyssal demons at 85 Slayer on the top floor of the Slayer Tower or in the Catacombs of Kourend.	Abyssal whip
+dbo	Dragon boots	11840	Kill spiritual mages in God Wars Dungeon at 83 Slayer. Wear god items to avoid aggression.	Dragon boots
+maul	Granite maul	4153,24225,24227	Kill gargoyles in the Slayer Tower from 75 Slayer. Bring a rock hammer.	Granite maul
+dh	Dragon harpoon	21028,25373	Kill wyrms in Karuulm Slayer Dungeon from 62 Slayer. Wear protective boots. The drop is more common on task.	Dragon harpoon
+astaff	Ancient staff	4675	After Desert Treasure I, buy one from Eblis in the desert for 80,000 gp or kill mummies in the Ancient Pyramid.	Ancient staff
+brr	Berserker ring	6737,11773,25264,26770	Fight Dagannoth Rex with Magic in Waterbirth Island Dungeon. Learn the safe spot first.	Berserker ring
+trident	Trident of the Seas	11905,11907,11908,22288,22290	Kill cave krakens or the Kraken in Kraken Cove on task at 87 Slayer. Charge an empty trident before use.	Trident of the Seas
+zenyte	Zenyte shard	19529	Kill demonic gorillas in the Crash Site Cavern after Monkey Madness II.	Zenyte shard
+sceptre	Warped sceptre	28583,28585	Kill warped terrorbirds or warped tortoises in the Poison Waste Dungeon after The Path of Glouphrie at 56 Slayer.	Warped sceptre
+brine	Brine sabre	11037	Kill brine rats in the Brine Rat Cavern southeast of Rellekka. You need 47 Slayer and access through Olaf’s Quest.	Brine sabre
+jaw	Basilisk jaw	24268	Fight basilisk knights in Jormungand’s Prison after The Fremennik Exiles. Your odds improve on a basilisk task.	Basilisk jaw
+warhammer	Dragon warhammer	13576	Kill lizardman shamans in the Lizardman Temple or Lizardman Canyon. Wear tier 5 Shayzien armour against acid.	Dragon warhammer
+dhide	Cowhide	1739	Kill cows in the pen northeast of Lumbridge. Take the hides to Ellis in Al Kharid.	Cowhide
+leather	Leather	1741	Take cowhide and 1 gp per hide to Ellis in Al Kharid. Choose soft leather.	Leather
+bigbones	Big bones	532	Kill hill giants in Edgeville Dungeon or moss giants in Varrock Sewers.	Big bones
+ranarr	Ranarr weed	257	Clean grimy ranarr from 25 Herblore or grow your own from 32 Farming.	Ranarr weed
+grimy	Grimy ranarr weed	207	Kill chaos druids in Taverley Dungeon. Clean the herb at 25 Herblore.	Grimy ranarr weed
+ranseed	Ranarr seed	5295	Complete Farming contracts, pickpocket Master Farmers or kill aberrant spectres in the Slayer Tower.	Ranarr seed
+glory	Amulet of glory	1704,1706,1708,1710,1712,11976,11978	Craft a dragonstone amulet at 80 Crafting and cast Lvl-5 Enchant or try dragon implings. Uncharged glories also count.	Amulet of glory
+dstone	Uncut dragonstone	1631	Use a crystal key on the chest in the house south of the witch in Taverley.	Uncut dragonstone
+runepouch	Rune pouch	12791,27281	Spend Slayer points at a Slayer Master or use Last Man Standing points. The guide cannot see inside the pouch.	Rune pouch
+herbsack	Herb sack	13226,24478,33135,33137	Spend Tithe Farm reward points or Slayer points. Requires 58 Herblore.	Herb sack
+stramu	Amulet of strength	1725	Make a ruby amulet at 50 Crafting and cast Lvl-3 Enchant at 49 Magic.	Amulet of strength
+airstaff	Staff of air	1381	Buy from Zaff in Varrock square. Supplies air runes for spells. Some quests require actual runes.	Staff of air
+spirit	Spirit seed	5317	Check Farming contract seed packs and nests from birdhouse runs. Plant your first spirit tree at 83 Farming.	Spirit seed

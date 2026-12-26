@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.util.*;
 import java.awt.*;
@@ -34,7 +34,7 @@ public final class Preview {
         BufferedImage[] samples=new BufferedImage[3];
         for(int i=0;i<6;i++) {
             int code=i;
-            MaxstienPanel panel=new MaxstienPanel(data,(a,b,c)->{});
+            IronmanToMaxPanel panel=new IronmanToMaxPanel(data,(a,b,c)->{});
             Progress p=new Progress();
             for(int j=1;j<=4;j++) p.verify(j);
             p.go(5);
@@ -62,12 +62,12 @@ public final class Preview {
         Graphics2D g=board.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setColor(new Color(0x101719));g.fillRect(0,0,826,1320);
-        g.setFont(new Font("Dialog",Font.BOLD,23));g.setColor(MaxstienPanel.FG);
-        g.drawString("Maxstien    /    X Marks the Spot",30,41);
-        g.setFont(new Font("Dialog",Font.PLAIN,14));g.setColor(MaxstienPanel.MUTED);
-        g.drawString("Steg 5     ·     RuneLite-panelet med simulerte bank- og oppdragsdata.",30,69);
-        String[] labels={"I banken","Mangler","Med deg"};
-        Color[] colors={MaxstienPanel.BLUE,MaxstienPanel.RED,MaxstienPanel.GREEN};
+        g.setFont(new Font("Dialog",Font.BOLD,23));g.setColor(IronmanToMaxPanel.FG);
+        g.drawString("Ironman to Max    /    X Marks the Spot",30,41);
+        g.setFont(new Font("Dialog",Font.PLAIN,14));g.setColor(IronmanToMaxPanel.MUTED);
+        g.drawString("Step 5     ·     RuneLite sidebar with simulated bank and quest data",30,69);
+        String[] labels={"In bank","Missing","In inventory"};
+        Color[] colors={IronmanToMaxPanel.BLUE,IronmanToMaxPanel.RED,IronmanToMaxPanel.GREEN};
         for(int i=0;i<3;i++) {
             int x=30+i*262;
             g.setFont(new Font("Dialog",Font.BOLD,15)); g.setColor(colors[i]);
@@ -75,7 +75,7 @@ public final class Preview {
             g.drawImage(samples[i],x,118,null);
         }
         g.dispose();
-        ImageIO.write(board,"png",new File("build/demo/Maxstien-panel.png"));
-        ImageIO.write(MaxstienPanel.icon(),"png",new File("build/demo/icon.png"));
+        ImageIO.write(board,"png",new File("build/demo/ironman-to-max.png"));
+        ImageIO.write(IronmanToMaxPanel.icon(),"png",new File("build/demo/icon.png"));
     }
 }

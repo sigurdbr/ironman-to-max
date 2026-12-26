@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -28,7 +28,7 @@ import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
 final class RouteMap extends Overlay {
     private final Client client;
     private final WorldMapPointManager manager;
-    private final BufferedImage icon=MaxstienPanel.icon();
+    private final BufferedImage icon=IronmanToMaxPanel.icon();
     private WorldMapPoint pin;
     private Target current;
     private WorldPoint local;
@@ -45,8 +45,8 @@ final class RouteMap extends Overlay {
         pin=null; current=t; local=null; caption=null;
         if(t==null) return;
         pin=new WorldMapPoint(t.place.point,icon);
-        pin.setTooltip("Maxstien · "+t.title+"<br>"+t.place.description()+"<br>"+t.place.coordinates());
-        pin.setName("Maxstien · "+t.title);
+        pin.setTooltip("Ironman to Max · "+t.title+"<br>"+t.place.description()+"<br>"+t.place.coordinates());
+        pin.setName("Ironman to Max · "+t.title);
         pin.setSnapToEdge(true);
         pin.setJumpOnClick(true);
         pin.setTarget(t.place.point);
@@ -83,10 +83,10 @@ final class RouteMap extends Overlay {
             }
         }
         // Prefer a locally visible spawn. Never infer that a spawn is available from the map.
-        if(current.need!=null && p.npc.isEmpty() && !p.kind.equals("Inngang")) {
+        if(current.need!=null && p.npc.isEmpty() && !p.kind.equals("Entrance")) {
             WorldPoint item=find(world,anchor,current.need.gear.ids);
-            if(item!=null) { local=item; caption=current.title+" · på bakken"; }
-            else if(p.kind.equals("Funn")) caption="Hentested · "+current.title;
+            if(item!=null) { local=item; caption=current.title+" · on the ground"; }
+            else if(p.kind.equals("Spawn")) caption="Pickup · "+current.title;
         }
     }
     private WorldPoint find(WorldView world,LocalPoint anchor,int[] ids) {
@@ -112,7 +112,7 @@ final class RouteMap extends Overlay {
         if(world==null || world.isInstance() || world.getPlane()!=local.getPlane()) return null;
         LocalPoint loc=LocalPoint.fromWorld(world,local);
         if(loc==null) return null;
-        Color color=current.place.dangerous()?MaxstienPanel.RED:MaxstienPanel.GOLD;
+        Color color=current.place.dangerous()?IronmanToMaxPanel.RED:IronmanToMaxPanel.GOLD;
         Polygon tile=Perspective.getCanvasTilePoly(client,loc);
         if(tile!=null) {
             OverlayUtil.renderPolygon(graphics,tile,color);

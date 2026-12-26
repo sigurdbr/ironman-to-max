@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -31,7 +31,7 @@ final class BankMarks extends WidgetItemOverlay {
         if(!contains(id) || item.getQuantity()<=0) return;
         Rectangle r=item.getCanvasBounds();
         Color previous=g.getColor();
-        g.setColor(MaxstienPanel.BLUE);
+        g.setColor(IronmanToMaxPanel.BLUE);
         g.drawRoundRect(r.x,r.y,r.width-1,r.height-1,7,7);
         g.drawRoundRect(r.x+1,r.y+1,r.width-3,r.height-3,6,6);
         g.setColor(previous);

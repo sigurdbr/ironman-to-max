@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import net.runelite.api.Client;
 import net.runelite.api.WidgetNode;

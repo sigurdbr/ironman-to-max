@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -13,10 +13,10 @@ import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
 import net.runelite.client.ui.PluginPanel;
 import net.runelite.client.util.LinkBrowser;
-import static no.maxstien.Guide.fmt;
+import static com.ironmantomax.Guide.fmt;
 
 /** Swing only. No Client or ItemContainer calls are allowed on this side. */
-final class MaxstienPanel extends PluginPanel {
+final class IronmanToMaxPanel extends PluginPanel {
     interface Command { void apply(int session, int step, int target); }
     private final Guide data;
     private final Command command;
@@ -28,7 +28,7 @@ final class MaxstienPanel extends PluginPanel {
     private final JPanel head=column(DARK,8,9), root=column(BG,7,8);
     private final JScrollPane scroll=new JScrollPane(root);
     private final JTextField search=new JTextField();
-    private final JCheckBox pending=new JCheckBox("Bare det som gjenstår");
+    private final JCheckBox pending=new JCheckBox("Only show what’s left");
     private final JProgressBar bar=new JProgressBar(0,Guide.LAST);
     private final JButton[] tabs=new JButton[3];
     private final JLabel counter=label("",GOLD,12,true), bankLabel=label("",MUTED,11,false);
@@ -43,20 +43,20 @@ final class MaxstienPanel extends PluginPanel {
     private final Set<String> sources=new HashSet<>();
     private final Set<Integer> expanded=new HashSet<>();
 
-    MaxstienPanel(Guide guide, Command command) {
+    IronmanToMaxPanel(Guide guide, Command command) {
         super(false);
         data=guide; this.command=command;
         setLayout(new BorderLayout());
         setBackground(BG);
         JPanel brand=row(DARK);
-        JLabel title=label(" Maxstien",FG,16,true);
+        JLabel title=label(" Ironman to Max",FG,14,true);
         title.setIcon(new ImageIcon(icon()));
         brand.add(title,BorderLayout.WEST); brand.add(counter,BorderLayout.EAST);
         head.add(brand);
         bar.setForeground(GOLD); bar.setBackground(LINE); bar.setBorderPainted(false);
         dim(bar,5); space(head,7); head.add(bar); space(head,9);
         JPanel nav=grid(DARK,3);
-        String[] names={"Steg","Finn","Til 99"};
+        String[] names={"Route","Find","Skills"};
         for (int i=0;i<3;i++) {
             final int k=i;
             tabs[i]=button(names[i],LINE,FG,()->select(k));
@@ -65,7 +65,7 @@ final class MaxstienPanel extends PluginPanel {
         head.add(nav); space(head,8);
         bankLabel.setAlignmentX(LEFT_ALIGNMENT);
         head.add(bankLabel);
-        search.setToolTipText("Stegnummer, oppdrag, gjenstand, ID, butikk eller monster");
+        search.setToolTipText("Step number, quest, item, item ID, shop or monster");
         search.setBackground(TILE); search.setForeground(FG); search.setCaretColor(GOLD);
         search.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE),new EmptyBorder(6,6,6,6)));
         search.setFont(font(12,false)); dim(search,31);
@@ -76,7 +76,7 @@ final class MaxstienPanel extends PluginPanel {
             public void changedUpdate(DocumentEvent e){change();}
         });
         search.addActionListener(e->jump());
-        filter.add(label("Steg, ting, oppdrag eller monster",MUTED,11,false));space(filter,4);
+        filter.add(label("Step, item, quest or monster",MUTED,11,false));space(filter,4);
         filter.add(search);
         pending.setOpaque(false); pending.setFont(font(11,false)); pending.setForeground(MUTED);
         pending.setFocusPainted(false); pending.setAlignmentX(LEFT_ALIGNMENT);
@@ -126,27 +126,27 @@ final class MaxstienPanel extends PluginPanel {
         Target t=view.target;
         if(t==null) {
             if(view.paused) {
-                root.add(button("Fortsett med kartmål",TILE,GOLD,()->go(Target.RESUME)));
+                root.add(button("Resume map pins",TILE,GOLD,()->go(Target.RESUME)));
                 space(root,7);
             }
             return;
         }
         JPanel tile=card();
         Color c=t.place.dangerous()?RED:GOLD;
-        text(tile,(t.manual?"VALGT KARTMÅL":"KARTMÅL")+"   /   "+t.place.kind.toUpperCase(Locale.ROOT),c,10,true);
+        text(tile,(t.manual?"YOUR PIN":"MAP PIN")+"   /   "+t.place.kind.toUpperCase(Locale.ROOT),c,10,true);
         text(tile,t.title,FG,14,true);
         text(tile,t.place.label,FG,12,false);
         text(tile,t.place.coordinates(),MUTED,11,false);
-        if(t.place.dangerous()) text(tile,"Wilderness · andre spillere kan angripe deg.",RED,11,true);
+        if(t.place.dangerous()) text(tile,"Wilderness · Other players can attack you.",RED,11,true);
         bearing.setText(view.bearing);
         dim(bearing,16); tile.add(bearing); space(tile,5);
         JPanel nav=grid(TILE,2);
-        nav.add(button("Sentrer",LINE,BLUE,()->go(Target.FOCUS)));
-        nav.add(button("Fjern",LINE,FG,()->go(Target.CLEAR)));
+        nav.add(button("Center",LINE,BLUE,()->go(Target.FOCUS)));
+        nav.add(button("Clear",LINE,FG,()->go(Target.CLEAR)));
         tile.add(nav);
         space(tile,4);
-        text(tile,t.place.point.getY()>6400?"Velg riktig etasje eller grotte i verdenskartet."
-            :"Åpne verdenskartet og trykk på kompassmerket.",MUTED,11,false);
+        text(tile,t.place.point.getY()>6400?"Select the correct floor or dungeon on the world map."
+            :"Open the world map and click the compass marker.",MUTED,11,false);
         addCard(tile);
     }
     private void render(boolean reset) {
@@ -157,11 +157,11 @@ final class MaxstienPanel extends PluginPanel {
             tabs[i].setBackground(tab==i?GOLD:LINE);
             tabs[i].setForeground(tab==i?DARK:FG);
         }
-        String title="Åpne banken for første sjekk";
+        String title="Open your bank to check items";
         Color c=GOLD;
-        if(view.session==0){ title="Logg inn for bank og fremgang"; c=MUTED; }
-        else if(view.stock.state==Stock.Bank.OPEN){ title="Bank åpen  ·  sjekket "+view.stock.time; c=GREEN; }
-        else if(view.stock.state==Stock.Bank.LAST_SEEN){ title="Bank sist sett kl. "+view.stock.time; c=BLUE; }
+        if(view.session==0){ title="Log in to check your progress"; c=MUTED; }
+        else if(view.stock.state==Stock.Bank.OPEN){ title="Bank open  ·  checked at "+view.stock.time; c=GREEN; }
+        else if(view.stock.state==Stock.Bank.LAST_SEEN){ title="Bank last seen at "+view.stock.time; c=BLUE; }
         bankLabel.setText(title); bankLabel.setForeground(c);
         root.removeAll();
         if(tab==0) route();
@@ -184,7 +184,7 @@ final class MaxstienPanel extends PluginPanel {
                 if(check.status==Stock.Status.HELD) continue;
                 Color c=check.status==Stock.Status.BANK ? BLUE:check.status==Stock.Status.MISSING ? RED:GOLD;
                 text(hero,need.gear.label+" · "+check.summary(),c,12,true);
-                if(check.take>0) text(hero,"Ta ut "+fmt(check.take),BLUE,11,false);
+                if(check.take>0) text(hero,"Withdraw "+fmt(check.take),BLUE,11,false);
                 if(check.status==Stock.Status.MISSING && !need.gear.sources.isEmpty()) {
                     if(view.target!=null && view.target.need!=null && view.target.need.gear==need.gear)
                         text(hero,view.target.place.description(),MUTED,11,false);
@@ -192,7 +192,7 @@ final class MaxstienPanel extends PluginPanel {
                 return;
             }
         }
-        if(first!=null) text(hero,"Pakket · "+first.need.gear.label+" med deg",GREEN,11,true);
+        if(first!=null) text(hero,"Packed · "+first.need.gear.label,GREEN,11,true);
     }
     private void route() {
         int no=view.progress.step();
@@ -200,22 +200,22 @@ final class MaxstienPanel extends PluginPanel {
         boolean done=view.progress.has(no);
         boolean online=view.session>0;
         JPanel nav=grid(BG,3);
-        JButton prev=button("‹ Forrige",TILE,FG,()->go(no-1)),
-            next=button("Neste ›",TILE,FG,()->go(no+1));
+        JButton prev=button("‹ Prev",TILE,FG,()->go(no-1)),
+            next=button("Next ›",TILE,FG,()->go(no+1));
         prev.setEnabled(online && no>1); next.setEnabled(online && no<Guide.LAST);
         nav.add(prev); nav.add(button(no+" / 102",TILE,GOLD,()->select(1))); nav.add(next);
         root.add(nav); space(root,7);
         if(online) {
             JPanel summary=row(BG);
-            summary.add(label(view.progress.verified()+" bekreftet  ·  "+(view.progress.count()-view.progress.verified())+" egne",MUTED,11,false),BorderLayout.WEST);
+            summary.add(label(view.progress.verified()+" verified  ·  "+(view.progress.count()-view.progress.verified())+" manual",MUTED,11,false),BorderLayout.WEST);
             root.add(summary); space(root,4);
             if(view.progress.count()<Guide.LAST) {
-                root.add(button("Gå til første åpne steg",TILE,BLUE,()->go(Target.FIRST)));
+                root.add(button("First unfinished step",TILE,BLUE,()->go(Target.FIRST)));
                 space(root,6);
             }
         }
         JPanel hero=card();
-        String stageLabel=view.progress.auto(no)?"BEKREFTET":done?"EGET MERKE":"STEG";
+        String stageLabel=view.progress.auto(no)?"VERIFIED":done?"MANUAL":"STEP";
         text(hero,stageLabel+"   /   "+no,GOLD,10,true);
         text(hero,step.title,FG,15,true);
         if(online) {
@@ -223,29 +223,29 @@ final class MaxstienPanel extends PluginPanel {
             for(Checks.Result result:view.results) {
                 text(hero,(result.met?"✓  ":"○  ")+result.label,result.met?GREEN:MUTED,11,false);
             }
-            if(view.progress.auto(no)) text(hero,"Målene er registrert tidligere. Beholdningen kan ha endret seg.",GREEN,11,false);
+            if(view.progress.auto(no)) text(hero,"Verified earlier. Your supplies may have changed since then.",GREEN,11,false);
             if(view.clue!=null && (view.target==null || view.target.source!=null)) {
                 text(hero,view.clue.title+" · "+view.clue.place.label,GOLD,11,true);
-                hero.add(button("Vis oppdragssted",LINE,BLUE,()->go(Target.CLUE)));
+                hero.add(button("Show quest location",LINE,BLUE,()->go(Target.CLUE)));
                 space(hero,4);
             }
         }
         if(!compact) text(hero,step.body,FG,12,false);
         JPanel links=grid(TILE,2);
-        links.add(button(compact?"Vis guide":"Skjul guide",LINE,FG,()->{compact=!compact;render(false);}));
+        links.add(button(compact?"Show guide":"Hide guide",LINE,FG,()->{compact=!compact;render(false);}));
         links.add(link(step.wiki,"Wiki ↗")); hero.add(links);
         if(online && !view.progress.auto(no)) {
             space(hero,5);
-            hero.add(button(done?"Angre eget merke":"Merk ferdig selv  ›",LINE,done?FG:BLUE,()->go(0)));
-        } else if(!online) text(hero,"Logg inn for å følge ruten. Du kan bla i guiden under Finn.",MUTED,11,false);
+            hero.add(button(done?"Undo manual mark":"Mark complete  ›",LINE,done?FG:BLUE,()->go(0)));
+        } else if(!online) text(hero,"Log in to track progress. Open Find to browse the guide.",MUTED,11,false);
         if(no==102) {
-            text(hero,"Fra Burthorpe går du rundt Warriors’ Guild, vestover mot øya til Mac. Hogg treet, bryt steinen og kjøp Max cape med hood hos Mac.",GOLD,12,false);
-            text(hero,"Total level  "+fmt(view.total())+" / 2 376",FG,12,true);
+            text(hero,"From Burthorpe, go around the Warriors’ Guild to Mac’s island to the west. Chop the tree, mine the rock and buy the max cape and hood from Mac.",GOLD,12,false);
+            text(hero,"Total level  "+fmt(view.total())+" / 2,376",FG,12,true);
         }
         addCard(hero);
         navigation();
-        JPanel packHead=row(BG); packHead.add(label("Pakkeliste",FG,14,true),BorderLayout.WEST);
-        JButton tell=button("Si fra nå",TILE,BLUE,()->go(-1));
+        JPanel packHead=row(BG); packHead.add(label("Packing list",FG,14,true),BorderLayout.WEST);
+        JButton tell=button("Chat tip",TILE,BLUE,()->go(-1));
         tell.setPreferredSize(new Dimension(80,26)); tell.setEnabled(online);
         packHead.add(tell,BorderLayout.EAST);root.add(packHead);space(root,5);
         int idx=0;
@@ -256,11 +256,11 @@ final class MaxstienPanel extends PluginPanel {
             text(group,pack.name,FG,12,true);
             if(pack.quest!=null) {
                 QuestState state=view.quests.get(pack.quest);
-                String status=complete?"Fullført  ·  ":(state==QuestState.IN_PROGRESS?"Pågår  ·  ":"");
+                String status=complete?"Complete  ·  ":(state==QuestState.IN_PROGRESS?"In progress  ·  ":"");
                 text(group,status+pack.quest.getName(),complete?GREEN:MUTED,11,false);
             }
             if(complete && !pack.list.isEmpty()) {
-                group.add(button(expanded.contains(index)?"Skjul liste":"Vis avsluttet liste",LINE,MUTED,()->{
+                group.add(button(expanded.contains(index)?"Hide list":"Show completed list",LINE,MUTED,()->{
                     toggle(expanded,index); render(false);
                 }));
             }
@@ -269,18 +269,18 @@ final class MaxstienPanel extends PluginPanel {
                 for(Guide.Need need:pack.list) {
                     if(need.optional && !showExtra) continue;
                     if(need.optional && !extra) {
-                        space(group,4);text(group,"FORSLAG  /  VELG VED BEHOV",GOLD,10,true); extra=true;
+                        space(group,4);text(group,"OPTIONAL ITEMS",GOLD,10,true); extra=true;
                     }
                     item(group,need,false);
                 }
-                if(pack.list.isEmpty()) text(group,"Ingen egne varer ført opp.",MUTED,11,false);
+                if(pack.list.isEmpty()) text(group,"No items listed for this group.",MUTED,11,false);
             }
             addCard(group);
         }
-        root.add(button(showExtra?"Skjul forslag":"Vis forslag",TILE,MUTED,()->{showExtra=!showExtra;render(false);}));
+        root.add(button(showExtra?"Hide optional items":"Show optional items",TILE,MUTED,()->{showExtra=!showExtra;render(false);}));
         space(root,5);
         if(no<Guide.LAST) {
-            root.add(button(nextFive?"Skjul neste steg":"Planlegg de neste 5",TILE,BLUE,()->{nextFive=!nextFive;render(false);}));
+            root.add(button(nextFive?"Hide upcoming steps":"Plan the next 5 steps",TILE,BLUE,()->{nextFive=!nextFive;render(false);}));
             if(nextFive) {
                 space(root,7);
                 for(int n=no+1;n<=Math.min(no+5,Guide.LAST);n++) {
@@ -291,17 +291,17 @@ final class MaxstienPanel extends PluginPanel {
                     boolean any=false;
                     for(Guide.Pack pack:other.packs) for(Guide.Need req:pack.list)
                         if(!req.optional && (pack.quest==null || view.quests.get(pack.quest)!=QuestState.FINISHED)) { item(p,req,false);any=true; }
-                    if(!any) text(p,"Ingen faste varer i lista.",MUTED,11,false);
-                    p.add(button("Gå til "+n,LINE,FG,()->go(other.no)));
+                    if(!any) text(p,"No required items listed.",MUTED,11,false);
+                    p.add(button("Go to "+n,LINE,FG,()->go(other.no)));
                     addCard(p);
                 }
             }
             space(root,5);
         }
-        root.add(button(showTips?"Skjul råd":step.note,TILE,GOLD,()->{showTips=!showTips;render(false);}));
+        root.add(button(showTips?"Hide tip":step.note,TILE,GOLD,()->{showTips=!showTips;render(false);}));
         if(showTips) { space(root,6);JPanel p=card(); text(p,step.tip,FG,12,false); addCard(p); }
         JPanel p=card();
-        text(p,"Lista gjelder hele steget, også ting du får underveis. Allerede brukte varer kan vises som manglende. Se Wiki for alle delkrav.",MUTED,11,false);
+        text(p,"This list includes items you pick up along the way. Used supplies may still appear missing. See the Wiki for full requirements.",MUTED,11,false);
         addCard(p);
     }
 
@@ -330,19 +330,19 @@ final class MaxstienPanel extends PluginPanel {
                 boolean active=view.target!=null && view.target.source==m;
                 text(p,m.place.description()+" · "+m.place.coordinates(),m.place.dangerous()?RED:MUTED,11,false);
                 if(view.session!=0 && (active || r.status==Stock.Status.UNKNOWN || r.status==Stock.Status.MISSING)) {
-                    p.add(button(active?"Sentrer markør":m.place.dangerous()?"Vis i Wilderness":"Vis på kart",
+                    p.add(button(active?"Center on pin":m.place.dangerous()?"Pin in Wilderness":"Show on map",
                         active?GOLD:LINE,active?DARK:m.place.dangerous()?RED:BLUE,()->go(active?Target.FOCUS:Target.PIN+m.index)));
                     space(p,5);
                 }
                 if(!m.article.equals(g.wiki) && !m.article.startsWith(g.wiki+"#")) {
-                    p.add(link(m.article, m.kind.equals("Monster")?"Se monster ↗":"Se sted / kilde ↗"));
+                    p.add(link(m.article, m.kind.equals("Monster")?"Monster guide ↗":"Source details ↗"));
                     space(p,4);
                 }
             }
         }
         JPanel commands=grid(TILE,auto?1:2);
-        if(!auto) commands.add(button(opened?"Skjul":"Finn her",LINE,FG,()->{toggle(sources,g.key);render(false);}));
-        commands.add(link(g.wiki,auto?"Gjenstand og kilder ↗":"Wiki ↗"));p.add(commands);
+        if(!auto) commands.add(button(opened?"Hide":"Sources",LINE,FG,()->{toggle(sources,g.key);render(false);}));
+        commands.add(link(g.wiki,auto?"Item sources ↗":"Wiki ↗"));p.add(commands);
     }
     private static <T> void toggle(Set<T> set, T key) { if(!set.add(key)) set.remove(key); }
 
@@ -360,7 +360,7 @@ final class MaxstienPanel extends PluginPanel {
                 item(card,n,true);
                 List<Guide.Step> used=data.uses.getOrDefault(g.key,List.of());
                 if(!used.isEmpty()) {
-                    space(card,5); text(card,"BRUKES I STEG",MUTED,10,true);
+                    space(card,5); text(card,"USED IN STEPS",MUTED,10,true);
                     for(int i=0;i<used.size();i+=4) {
                         JPanel row=grid(TILE,4);
                         for(int j=i;j<i+4;j++) {
@@ -380,20 +380,20 @@ final class MaxstienPanel extends PluginPanel {
             if(++count>searchLimit) continue;
             JPanel card=card();
             boolean done=view.progress.has(s.no);
-            text(card,(view.progress.auto(s.no)?"BEKREFTET   ":done?"EGET MERKE   ":"STEG   ")+s.no,done?GREEN:GOLD,10,true);
+            text(card,(view.progress.auto(s.no)?"VERIFIED   ":done?"MANUAL   ":"STEP   ")+s.no,done?GREEN:GOLD,10,true);
             text(card,s.title,FG,13,true);
             text(card,s.wiki,MUTED,11,false);
             if(view.session==0) text(card,s.body,FG,11,false);
             JPanel nav=grid(TILE,2);
-            JButton jump=button("Gå til "+s.no,LINE,FG,()->go(s.no));jump.setEnabled(view.session>0);
+            JButton jump=button("Go to "+s.no,LINE,FG,()->go(s.no));jump.setEnabled(view.session>0);
             nav.add(jump);nav.add(link(s.wiki,"Wiki ↗"));card.add(nav);addCard(card);
         }
-        if(count>searchLimit) root.add(button("Vis flere ("+(count-searchLimit)+")",LINE,GOLD,()->{searchLimit+=24;render(false);}));
+        if(count>searchLimit) root.add(button("Show more ("+(count-searchLimit)+")",LINE,GOLD,()->{searchLimit+=24;render(false);}));
         if(count==0) {
             JPanel card=card();
-            text(card,"Ingen lokale treff",FG,13,true);
-            text(card,"Prøv engelsk navn, «spade», et stegnummer eller en item-ID. Søk i Wiki åpner nettleseren.",MUTED,12,false);
-            if(!q.isEmpty() && q.length()<100) card.add(link("Special:Search/"+search.getText().trim(),"Søk på OSRS Wiki ↗"));
+            text(card,"No local matches",FG,13,true);
+            text(card,"Try an item such as “spade”, a step number or an item ID. Wiki searches open in your browser.",MUTED,12,false);
+            if(!q.isEmpty() && q.length()<100) card.add(link("Special:Search/"+search.getText().trim(),"Search OSRS Wiki ↗"));
             addCard(card);
         }
     }
@@ -401,10 +401,10 @@ final class MaxstienPanel extends PluginPanel {
     private void skills() {
         JPanel hero=card();
         text(hero,"TOTAL LEVEL",GOLD,10,true);
-        text(hero,view.session==0?"24 ferdigheter":fmt(view.total())+" / 2 376",FG,18,true);
-        text(hero,"Trykk på en ferdighet for metoder, XP til 99 og aktuelle materialer.",MUTED,12,false);
-        hero.add(button("Slayer-oppgaver",LINE,FG,()->article(22,null)));
-        space(hero,4);hero.add(button("Penger og prioriteringer",LINE,FG,()->article(41,null)));
+        text(hero,view.session==0?"24 skills":fmt(view.total())+" / 2,376",FG,18,true);
+        text(hero,"Choose a skill to see training methods, XP to 99 and supply estimates.",MUTED,12,false);
+        hero.add(button("Slayer tasks",LINE,FG,()->article(22,null)));
+        space(hero,4);hero.add(button("Money and priorities",LINE,FG,()->article(41,null)));
         addCard(hero);
         for(Skill s:Skill.values()) {
             int lvl=view.levels.getOrDefault(s,0);
@@ -412,28 +412,28 @@ final class MaxstienPanel extends PluginPanel {
             b.setHorizontalAlignment(SwingConstants.LEFT); b.setBorder(new EmptyBorder(4,10,4,4));
             root.add(b);space(root,4);
         }
-        root.add(button("Siste tur til Mac",LINE,GOLD,()->go(102)));
+        root.add(button("Visit Mac for your cape",LINE,GOLD,()->go(102)));
     }
     private void article(int page,Skill skill) {
         this.page=page;this.skill=skill;render(true);
     }
     private void methods() {
-        root.add(button("‹ Alle ferdigheter",LINE,FG,()->select(2)));space(root,7);
+        root.add(button("‹ All skills",LINE,FG,()->select(2)));space(root,7);
         List<Guide.Article> articles=data.chapters.get(page);
         JPanel hero=card();
-        text(hero,"GUIDEN    /    SIDE "+page,GOLD,10,true);
+        text(hero,"GUIDE    /    PAGE "+page,GOLD,10,true);
         text(hero,articles.get(0).group,FG,15,true);
         if(skill!=null && view.session>0) {
             long xp=view.remaining(skill);
             text(hero,skill.getName()+"   "+view.levels.getOrDefault(skill,0)+" / 99",GREEN,13,true);
-            text(hero,fmt(xp)+" XP igjen",FG,12,true);
+            text(hero,fmt(xp)+" XP to go",FG,12,true);
             if(xp>0) {
-                text(hero,"Ved 50 000 XP/t blir det "+String.format(Locale.ROOT,"%.1f",xp/50000.0).replace('.',',')+" timer.",MUTED,11,false);
+                text(hero,"At 50,000 XP/hr, allow "+String.format(Locale.ROOT,"%.1f",xp/50000.0)+" hours.",MUTED,11,false);
                 for(Guide.Material m:data.materials) {
                     if(m.skill==skill) text(hero,m.name+"   "+fmt(m.units(xp)),BLUE,11,false);
                 }
                 if(data.materials.stream().anyMatch(m->m.skill==skill))
-                    text(hero,"Hver linje er et eget anslag til 99 med én metode. Ressurstid og eventuelle tap kommer i tillegg.",MUTED,11,false);
+                    text(hero,"Each line estimates supplies for one method all the way to 99. Allow extra time to gather materials and replace losses.",MUTED,11,false);
             }
         }
         addCard(hero);

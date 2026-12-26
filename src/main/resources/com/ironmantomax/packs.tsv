@@ -1,0 +1,145 @@
+1		Choose Ironman on the island		
+2	COOKS_ASSISTANT	Deliver to the cook	egg milk flour	pot bucket
+2	DRUIDIC_RITUAL	Bank for Taverley	chicken beef rat	
+3	SHEEP_SHEARER	For Fred	wool:20	shears
+3	WITCHS_POTION	On the way to Rimmington	onion	
+4	THE_RESTLESS_GHOST	Collect from Father Urhney	ghost	
+4	RUNE_MYSTERIES	Deliver to the tower	talisman	
+4	X_MARKS_THE_SPOT	Pick up in the swamp for step 5	spade	
+5	X_MARKS_THE_SPOT	Four dig spots	spade	clue
+5		Prepare for the Stronghold		wine:8
+6		No items needed for the quiz		
+7		Choose food before going down		wine:8 cake:5
+8	DADDYS_HOME	House · bring extra nails	plank:10 cloth:5 nails:16 saw hammer	logs:10 coins:4250
+9	GERTRUDES_CAT	For the kitten	milk sardine leaf	coins:100
+9	DEMON_SLAYER	Traiborn at the Wizards’ Tower	bones:25	bucket
+9		Restock at Aubury’s		mind:100 air:100
+10	DORICS_QUEST	Doric · keep the ores unsmelted	clay:6 copper:4 iron:2	
+10	DRUIDIC_RITUAL	Withdraw before leaving	chicken beef rat	bear
+10	WITCHS_HOUSE	Take to the next house	cheese gloves	
+11	DRUIDIC_RITUAL	Before entering the dungeon	bear beef rat chicken	
+12	WITCHS_HOUSE	The house and the mouse	gloves cheese	air:120 mind:120 cake:3
+13	THE_KNIGHTS_SWORD	Mine your own blurite	pie pick ironbar:2	cake:3
+14	WITCHS_POTION	Kill the rat after starting	onion newt burnt tail	
+14	PANDEMONIUM	Pick up gear on the docks		
+15	THE_TOURIST_TRAP	Standard route via Shantay	shirt robe dboots bronze hammer feather:10 pass	skin:2
+16	WATERFALL_QUEST	After the tomb · bank runes first	rope air:6 water:6 earth:6	cake:5
+17	FIGHT_ARENA	Buy Khali brew	coins:5	mind:100 air:100
+17	TREE_GNOME_VILLAGE	For Commander Montai	logs:6	axe
+18	THE_GRAND_TREE	Attack from behind a rock		air:150 mind:150 cake:4
+19		From Ardougne market	cake:10	silk
+20	MONKS_FRIEND	For the monk	logs jwater	
+20	SEA_SLUG	Before the boat trip	paste	tinder
+21	PLAGUE_CITY	Dig, open and mix the antidote	spade dwell waterbucket:4 rope milk dust snape	
+21	BIOHAZARD	Collect quest items from Elena		
+21	FISHING_CONTEST	At the pass	fishrod spade garlic coins:5	
+22		For Ardougne Easy		silk coins:100
+23	THE_FEUD	Before Pollnivneach	coins:501 gloves head beer:3	pass skin cake:6 bucket
+24	CHILDREN_OF_THE_SUN	Talk to Noah in Varrock		
+24	CLIENT_OF_KOUREND	For Veos	feather	
+25	PRIEST_IN_PERIL	Deliver in batches	ess:50 bucket	
+25	NATURE_SPIRIT	For Filliman	ghost sickle	
+26	GOBLIN_DIPLOMACY	Dye two of the three goblin mails	gob:3 blue orangeD	
+26	LOST_CITY	Leave weapons behind for Entrana	knife	mind:100 air:100 cake:3
+27	FAIRYTALE_I__GROWING_PAINS	Three extra items chosen at random	dramen secs	sickleb
+28	FAIRYTALE_II__CURE_A_QUEEN	Stop when the rings work	dramen	
+29	RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST	Opening · mix the drink yourself	newt ale tomato blast	ashes lemon:2 orange pine
+29	RECIPE_FOR_DISASTER__WARTFACE__BENTNOZE	For the goblins	bread orange spice	blue waterbucket
+30	THE_GARDEN_OF_DEATH	Normal or magic secateurs	saks	anti dramen
+31	BLACK_KNIGHTS_FORTRESS	Disguise and cabbage	ironhelm chain cabbage	
+31	JUNGLE_POTION	Near Tai Bwo Wannai		anti
+31		Train with guam		guam newt vw
+32	THE_DIG_SITE	For the Digsite	pestle vial tinder tea rope:2 opals charcoal	brush jar trowel2
+33		Cleaning tools from the rack	boots gloves brush jar trowel2	
+34	MERLINS_CRYSTAL	Summon the spirit	bread tinder	bucket
+34	MAKING_HISTORY	Dig for the chest	spade ghost	
+34	SHIELD_OF_ARRAV	Coordinate with the other gang		
+35	BONE_VOYAGE	Potion of Sealegs	marr vodka:2	digsite
+36		Crafting table 2 and four clockworks	hammer saw glass steelbar:4	
+36		First four birdhouses	chisel clock:4	logs:4 seed:40 digsite
+37		Fill the bin with 15 pineapples	pine:15 ash:25	pick bucket:15
+38		Herbs · check the leprechaun too	spade dibber	magicsecs rake compost:4
+39		Four houses · choose logs and seeds	hammer chisel	clock:4 logs:4 seed:40 digsite
+39		Two underwater patches	spore:2 dibber spade	dive helmet magicsecs compost:2
+40	GARDEN_OF_TRANQUILLITY	Prepare Farming tools	spade rake dibber	trowel can
+41		Choose seeds for your contract		spade rake dibber magicsecs compost
+42		Trees and Hespori		trowel spade can compost
+43	HOLY_GRAIL	Final hit on the Titan	excal	cake:5
+44	DRAGON_SLAYER_I	Map and Lady Lumbridge	plank:3 steelNails:90 hammer silkhammer lobster bowl silk	coins:10000
+44	DRAGON_SLAYER_I	Fight Elvarg	shield	anti cake:8
+45		Blue dragons · key if skipping the shortcut	shield	key dbones
+46	THE_LOST_TRIBE	Lumbridge and the cellar	pick light	tinder
+46		After the quest	cross bolt:100	
+47	MONKEY_MADNESS_I	Leave five slots free	gold wool monkey	banana:5 ppot:3 anti:2 cake:5
+48		Boat to Ape Atoll	gree amulet	coins:100000 scim rscim
+49		Fly fishing at the river	rod feather:200	tinder
+50	ELEMENTAL_WORKSHOP_I	For the workshop	hammer knife pick coal:4	needle thread
+50	SLEEPING_GIANTS	For Kovac	hammer chisel olog:3 rawwool nails:10	waterbucket ice
+50		Choose an alloy for the foundry		ironbar:14 steelbar:14 rpick
+51		Wintertodt · four warm items	axe tinder	hammer knife cake:4
+51		Barbarian Fishing		barbrod feather:200
+52		100 High Alchemy casts with a staff	nature:100 staff	
+53	ANIMAL_MAGNETISM	For Ava	mithaxe ironbar:5 polished hard holy ectot:20	ghost hammer
+54		Glass and herbs		pipe sand soda newt guam vw
+55	RECIPE_FOR_DISASTER__PIRATE_PETE	Murphy and the fishcake	fishbowl cod bread knife pestle	needle thread
+56	BIG_CHOMPY_BIRD_HUNTING	Rantz · collect gear on the way		knife feather:20 bellows ogrebow
+56	RECIPE_FOR_DISASTER__LUMBRIDGE_GUIDE	Ingredients for Traiborn	milk flour egg cakeTin	
+57	SHADOW_OF_THE_STORM	After The Golem	silverlight	vial pestle
+57	RECIPE_FOR_DISASTER__EVIL_DAVE	Bring an adult cat too	stew	stew:4
+57	RECIPE_FOR_DISASTER__SKRACH_UGLOGWEE	For Rantz	chompy bellows axe tinder ironbar logs:2	spit
+58	RECIPE_FOR_DISASTER__KING_AWOWOGEI	Three disguises and the amulet	ninja gorilla zombie amulet	banana anti ppot:2
+59	HEROES_QUEST	For the Heroes’ Guild		ice pick
+59	FAMILY_CREST	Materials along the way	pick	ruby:2
+59	UNDERGROUND_PASS	Early in the tunnel	bow arrow:10 spade rope	plank:2 cake:6
+59		Enter Kharazi Jungle	machete axe	
+60	RECIPE_FOR_DISASTER__SIR_AMIK_VARZE	Cream and vanilla pod	cream milk corn pestle	machete axe
+61	TROLL_STRONGHOLD	Mountain pass	bootsclimb	ppot:2
+61	TEMPLE_OF_IKOV	Pack light for the bridge	light knife	yewbow
+62	DESERT_TREASURE_I	For Eblis	magiclogs:12 steelbar:6 glass:6 charcoal ashes blood:1 bones	pass:10 skin:3
+62	DESERT_TREASURE_I	For the diamonds	silver garlic spice pestle spiked facemask	lock:20 ppot:6 anti ice ring
+63	ALFRED_GRIMHANDS_BARCRAWL	Get the card at the outpost	bonebar	coins:500
+63	HORROR_FROM_THE_DEEP	Repair the bridge	plank:2 steelNails:60 hammer tinder swamptar glass sword arrow air water fire earth	arrow:50 air:100 water:100 earth:100 fire:100
+64		Pack for your remaining quests		coins:1000
+65	RECIPE_FOR_DISASTER__CULINAROMANCER	No Prayer · resupply between fights		air:100 water:100 fire:100 earth:100 death:100
+66		Buy in Lumbridge Castle cellar	coins:130000	barrows
+67	ENTER_THE_ABYSS	Leave valuables out of the Wilderness		
+67	TEMPLE_OF_THE_EYE	For the guide	waterbucket	tea
+67		Guardians of the Rift	pick chisel	needle2
+68		Furnace glass · one batch	sand soda pipe	pick rpick
+69		Mahogany Homes · regular or oak	hammer saw	plank:10 oak:10 steelbar
+70		Shipyard and skiff if you need a boat		coins:15000 hammer saw
+71	FALLEN_FROM_GRACE	Sail into the cave solo		pick hammer chisel
+71		Golems · choose a fur	pick hammer chisel	fur dashing
+72	LUNAR_DIPLOMACY	For Lunar Isle	spade tinder mherb guam pestle hammer needle thread:2 axe pick lantern	coins:1000
+73		Show your rune defender downstairs		token:100 runeD dragonD stramu
+74		Short tasks from Turael		slay scim barrows
+75	SINS_OF_THE_FATHER	Flail and Lvl-3 Enchant	axe ivandis ruby knife chisel cosmic fire:5	coins:1950 ppot:3
+76		Cave horrors · wear the icon	witch light	mask
+77		100 Ice Burst casts for dust devils	facemask water:400 chaos:400 death:200	astaff dart:50 ppot:2
+78	KINGS_RANSOM	Near Camelot		
+79	REGICIDE	Cross the Underground Pass	bow arrow:10 spade rope	plank anti:2
+80	MOURNINGS_END_PART_II	Alternative shopping list		catalytic rope:2 chisel
+81		Farming contracts and Mixology		spade dibber magicsecs compost ranseed ranarr
+82		Red chinchompas from 63 Hunter	trap:4	chin
+83		Construction and mining		rax rpick hammer saw teak:6
+84	SONG_OF_THE_ELVES	Save these for the quest	spade saw hammer lime:8 cseed runeBar pick axe chisel	anti ppot:4 blood:200
+85	MONKEY_MADNESS_II	Before Ape Atoll and the balloon		yew:3 gree amulet pick hammer chisel ppot:4
+86		Measure XP over 100 casts	chin:100	ppot:2 ranged
+87	DRAGON_SLAYER_II	Suggested travel gear		rcb pick hammer saw spade shield antifire:2 ppot:3
+88		The Gauntlet provides its own supplies		
+89		Furniture boosts · get before building	hammer	csaw stewspicy teak:6 mahog:6 glory
+90		Diary rewards		ashs death:100 bonecrusher ectot:100
+91		Saradomin brews from level 81	flax nests vw	
+92		100 Ice Barrage casts at 94 Magic	water:600 death:400 blood:200	facemask ppot:3 mallet whip dbo trident
+93		At the falls · choose bait quantity	barbrod feather:200	knife
+93		Optional cooking session on Karamja		karam kb:100 dramen
+94		Choose an activity to suit your needs		trap:5 chin:100 fur dashing herbsack
+95		Ourania · choose essence		pure:100 daeyalt:100 astral:2 law earth:6 runepouch
+96		Sailing and Sepulchre by route		hammer saw lock
+97		Dragons for extra Prayer XP		shield antifire ppot:2
+98		Choose bones or shards		dbones shards sunwine chisel
+99		One Superglass Make cast	sand:18 giant:3 astral:2 fire:6 air:10	pipe
+99		Alternative · golems		fur dashing pick chisel hammer
+100		Reserve coins for the cape	coins:2376000	goldore goldglove ice broad shaft
+101		Gear depends on your last 99		axe tinder pick chisel
+102		Visit Mac · leave two slots free	coins:2376000 axe pick	max

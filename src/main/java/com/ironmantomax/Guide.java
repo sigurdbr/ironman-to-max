@@ -1,4 +1,4 @@
-package no.maxstien;
+package com.ironmantomax;
 
 import net.runelite.api.Quest;
 import net.runelite.api.Skill;
@@ -20,20 +20,20 @@ final class Guide {
         long units(long xp) { return (long)Math.ceil(xp / (rate * batch)) * batch; }
     }
     final List<Material> materials=List.of(
-        new Material(Skill.PRAYER,"Dragon bones, Chaos Altar i snitt",504),
+        new Material(Skill.PRAYER,"Dragon bones at the Chaos Altar (avg.)",504),
         new Material(Skill.PRAYER,"Dragon bones, sunfire wine",348),
         new Material(Skill.HERBLORE,"Prayer potions",87.5),
         new Material(Skill.HERBLORE,"Saradomin brews",180),
-        new Material(Skill.CRAFTING,"Golems med dark kebbit",2700),
-        new Material(Skill.CRAFTING,"Empty light orbs fra glass",70),
-        new Material(Skill.COOKING,"Vellykkede wines",200),
-        new Material(Skill.COOKING,"Karambwan, gjennomstekt",190),
-        new Material(Skill.SMITHING,"Gull med Goldsmith gauntlets",56.2),
-        new Material(Skill.FLETCHING,"Broad arrows inkl. fjær",11,15),
+        new Material(Skill.CRAFTING,"Golems with dark kebbit fur",2700),
+        new Material(Skill.CRAFTING,"Empty light orbs from glass",70),
+        new Material(Skill.COOKING,"Successful jugs of wine",200),
+        new Material(Skill.COOKING,"Cooked karambwan",190),
+        new Material(Skill.SMITHING,"Gold with goldsmith gauntlets",56.2),
+        new Material(Skill.FLETCHING,"Broad arrows, including feathers",11,15),
         new Material(Skill.CONSTRUCTION,"Mounted mythical capes",370),
         new Material(Skill.CONSTRUCTION,"Teak garden benches",540),
         new Material(Skill.CONSTRUCTION,"Gnome benches",840),
-        new Material(Skill.CONSTRUCTION,"Teak planks, Mahogany Homes i snitt",280.35));
+        new Material(Skill.CONSTRUCTION,"Teak planks at Mahogany Homes (avg.)",280.35));
 
     static final int LAST = 102, MAX_XP = 13_034_431;
     final Map<String, Gear> catalog = new LinkedHashMap<>();
@@ -50,7 +50,7 @@ final class Guide {
         return "https://oldschool.runescape.wiki/w/" + URLEncoder.encode(
             name.replace(' ', '_'), StandardCharsets.UTF_8).replace("%2F", "/").replace("%3A", ":");
     }
-    static String fmt(long n) { return String.format(Locale.US, "%,d", n).replace(',', ' '); }
+    static String fmt(long n) { return String.format(Locale.US, "%,d", n); }
 
     final Map<String,Place> places=new LinkedHashMap<>();
     final List<Source> locations=new ArrayList<>();
@@ -62,10 +62,10 @@ final class Guide {
             key=v[0]; kind=v[1]; label=v[5]; npc=v[6];
             point=new WorldPoint(Integer.parseInt(v[2]),Integer.parseInt(v[3]),Integer.parseInt(v[4]));
         }
-        boolean dangerous() { return kind.equals("Fare"); }
+        boolean dangerous() { return kind.equals("Danger"); }
         String description() { return kind+" · "+label; }
         String coordinates() {
-            return point.getX()+", "+point.getY()+(point.getPlane()==0?"":" · nivå "+point.getPlane());
+            return point.getX()+", "+point.getY()+(point.getPlane()==0?"":" · plane "+point.getPlane());
         }
     }
     static final class Source {
@@ -89,7 +89,7 @@ final class Guide {
         boolean matches(String q) {
             return folded(label + " " + wiki).contains(q)
                 || sources.stream().anyMatch(m -> folded(m.article+" "+m.place.label+" "+m.place.npc).contains(q)
-                    || (q.length()>=3 && (m.kind.equals("Monster") || m.kind.equals("Butikk"))
+                    || (q.length()>=3 && (m.kind.equals("Monster") || m.kind.equals("Shop"))
                         && folded(m.text).contains(q)))
                 || Arrays.stream(ids).anyMatch(i -> Integer.toString(i).equals(q));
         }
@@ -150,7 +150,7 @@ final class Guide {
             if (step.no != steps.size()+1) throw new IllegalArgumentException(v[0]);
             steps.add(step);
         }
-        if (steps.size() != LAST) throw new IllegalStateException("Feil antall steg");
+        if (steps.size() != LAST) throw new IllegalStateException("Unexpected step count");
         for (String[] v : rows("packs",5)) {
             Step step = at(Integer.parseInt(v[0]));
             Pack pack = new Pack(v[1].isEmpty() ? null : Quest.valueOf(v[1]), v[2]);
@@ -194,15 +194,15 @@ final class Guide {
         }
     }
     private static List<String[]> rows(String name, int columns) {
-        InputStream stream = Guide.class.getResourceAsStream("/no/maxstien/" + name + ".tsv");
-        if (stream == null) throw new IllegalStateException("Mangler " + name);
+        InputStream stream = Guide.class.getResourceAsStream("/com/ironmantomax/" + name + ".tsv");
+        if (stream == null) throw new IllegalStateException("Missing " + name);
         try (BufferedReader in = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             List<String[]> result = new ArrayList<>();
             String line;
             while ((line = in.readLine()) != null) {
                 if (line.isBlank()) continue;
                 String[] v = line.split("\t",-1);
-                if (v.length != columns) throw new IOException("Kolonnefeil i " + name);
+                if (v.length != columns) throw new IOException("Unexpected column count in " + name);
                 result.add(v);
             }
             return result;
