@@ -1,0 +1,27 @@
+# Verification
+
+## Automated checks
+
+The Gradle test suite and offline preview use simulated player state with the RuneLite API. No Jagex login is necessary.
+
+```sh
+./gradlew -PruneLiteVersion=1.13.10 clean test jar preview
+```
+
+The suite checks the catalog and route, all milestone definitions, incomplete and completed quests, manual progress migration, unknown and visible banks, placeholders, notes, alternate item IDs, profile changes, map marker replacement and removal, the four X Marks the Spot digging stages, plant and birdhouse conditions, and the final cape requirement. Simulated panels are written under `build/demo`.
+
+## In-client acceptance checklist
+
+The following checks require a working game session. They are separate from the automated tests.
+
+- [ ] Enable Maxstien and open the compass panel. Verify the current skill levels and finished quests against the character.
+- [ ] Select step 5 on a character with the quest unfinished. Before opening the bank, confirm that an unobserved bank is labelled unknown.
+- [ ] Open the bank with a spade in it. Look for a blue outline and an instruction to take one. Withdraw it normally. Confirm that the bank outline clears.
+- [ ] With the spade absent, try the free location, Sarah and the mine entrance. Check the world map marker, then the scene marker near the selected location. Verify that clicking the marker does not move the character.
+- [ ] Obtain a spade and follow the quest. Confirm that the active target follows the clue, then verify that completion advances the guide.
+- [ ] Test a noted and a partially stocked item. Test a completed quest with a consumed item. Check that the latter does not trigger packing reminders.
+- [ ] Change worlds and characters. Confirm that the bank returns to unknown and each character retains its own progress.
+- [ ] Turn the plugin off. Ensure the navigation button, world map marker and overlays disappear.
+- [ ] Verify farm patch transmission, diaries, fairy rings and cape variants on real characters as available.
+
+A passing build does not confirm that every game value and every location is still current. Recheck these after relevant game updates.

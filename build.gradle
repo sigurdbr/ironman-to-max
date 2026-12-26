@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+}
+
+group = 'no.maxstien'
+version = '2.0.0'
+repositories {
+    maven {
+        url = 'https://repo.runelite.net'
+        content { includeGroupByRegex("net\\.runelite.*") }
+    }
+    mavenCentral()
+}
+
+def rl = providers.gradleProperty('runeLiteVersion').getOrElse('latest.release')
+dependencies {
+    compileOnly "net.runelite:client:$rl"
+    testImplementation "net.runelite:client:$rl"
+    testImplementation "net.runelite:jshell:$rl"
+    testImplementation 'junit:junit:4.13.2'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+test {
+    systemProperty 'java.awt.headless', 'true'
+    testLogging { events 'failed', 'skipped', 'passed' }
+}
+tasks.register('run', JavaExec) {
+    group = 'application'
+    description = 'Starter RuneLite i utviklermodus med Maxstien'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'no.maxstien.StartMaxstien'
+    jvmArgs '-ea'
+    args '--developer-mode'
+}
+tasks.register('preview', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    mainClass = 'no.maxstien.Preview'
+    classpath = sourceSets.test.runtimeClasspath
+    systemProperty 'java.awt.headless', 'true'
+}
+jar {
+    from('runelite-plugin.properties')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
