@@ -2,18 +2,21 @@
 
 Plan your next trip from Tutorial Island to the max cape. This RuneLite sidebar follows **102 milestones** for a regular members’ Ironman, checks your supplies and shows where to find missing items. The Skills tab covers all 24 skills, including Sailing.
 
-![The same step with a spade in the bank, missing and in the inventory. These are actual sidebar views with simulated data.](docs/ironman-to-max.png)
+![Route, item search and time to 99 with simulated bank, item and Fishing data.](docs/ironman-to-max.png)
 
 ## Getting started
 
-Track the [Plugin Hub submission](https://github.com/runelite/plugin-hub/pull/23200). Once RuneLite approves and publishes the plugin, launch RuneLite through the Jagex Launcher as usual. In the plugin configuration panel, open **Plugin Hub**, search for **Ironman to Max** and click **Install**. You can leave your launcher setup unchanged.
+Launch RuneLite through the Jagex Launcher as usual. In the plugin configuration panel, open **Plugin Hub**, search for **Ironman to Max** and click **Install**. RuneLite distributes the [version approved by the Plugin Hub](https://github.com/runelite/plugin-hub/blob/master/plugins/ironman-to-max). The previews here use simulated data from version 2.2.0. Updates appear in RuneLite after Plugin Hub review and publication.
+
 
 1. Click the compass in the sidebar. Give the plugin a few seconds to read quest states.
 2. Open and unlock your regular bank. Visible items you need for the current step get a blue outline. Withdraw what you need and close the bank.
-3. Select **First unfinished step** on the **Route** tab. Use **Plan the next 5 steps** to pack ahead.
-4. Use **Find** to search by step number, quest, item, item ID, shop or monster. Try **952**, **Spade**, **Sarah** or **Animated spade**.
-5. Choose **Sources** on an item and **Show on map** for a source. Click the compass pin on the world map, or use **Center** with the map open. **Clear** pauses automatic pins until you change steps or choose **Resume map pins**.
-6. Open **Skills** for training methods, remaining XP and supply estimates. Each estimate assumes you use that method all the way to 99.
+3. Expand **Step guide**, **Packing list** or **Up next** when you want more detail. Click the step number to browse the route.
+4. In **Items**, try **952**, **Spade**, **Sarah** or **Animated spade**. An exact item match or a selected result pins a source automatically if you still need the item. The arrow on the minimap becomes a dot when the target is in range. Choose a different source to move the marker.
+5. Use **Center map** with the world map open. The × beside this button removes the pin. Select **Resume map pins** on the route to resume. Search can still start a new pin. Turning off automatic pins in the configuration leaves manual source selection available.
+6. Choose a skill in **Skills** to see remaining XP and estimated training time. The session rate uses up to ten minutes of recent XP gains, with at least four gain samples over two minutes. A break of over two minutes resets the sample. The editable planning rate starts at 50,000 XP/h. A custom rate overrides session estimates until you switch back or change sessions. Estimates exclude time spent gathering supplies.
+
+![World map and minimap markers on illustrative terrain.](docs/map-prototype.png)
 
 ## Finding a spade
 
@@ -21,10 +24,10 @@ Select step 5, **X Marks the Spot**, on a character who has yet to finish the qu
 
 | What RuneLite has seen | What the sidebar shows |
 | --- | --- |
-| No bank opened this session | **Open your bank to check**. You can still browse sources. |
-| One spade in your bank | **In bank · 1** and **Withdraw 1**. Look for the blue outline when the spade is visible. |
-| No spade after checking the bank | **Missing 1**. The map points to the free spawn in the Lumbridge Swamp shed. You can choose Sarah’s shop or the Animated spade monster instead. |
-| A spade in your inventory | **In inventory · 1**. The marker can follow Veos and the four dig spots as the quest advances. |
+| No bank opened this session | **Open bank to check**. You can still browse sources. |
+| One spade in your bank | **Withdraw a spade** and **1 in bank**. Look for the blue outline when the spade is visible. |
+| No spade after checking the bank | **Missing** in the packing list. The map points to the free spawn in the Lumbridge Swamp shed. You can choose Sarah’s shop or the Animated spade monster instead. |
+| A spade in your inventory | **On hand · 1** in the packing list. The marker can follow Veos and the four dig spots as the quest advances. |
 | Quest complete | The plugin verifies step 5 and hides the completed quest’s list. |
 
 Shop and monster pins mark known locations. Up close, the marker can follow a visible NPC with the right name or highlight a matching ground item near the spawn. Store stock, item availability and individual monster drops vary.

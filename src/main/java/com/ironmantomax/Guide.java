@@ -169,6 +169,19 @@ final class Guide {
         for (String[] v : rows("book",7))
             chapters.computeIfAbsent(Integer.valueOf(v[0]), k -> new ArrayList<>()).add(new Article(v));
     }
+    // Never change a destination for a partial match or for an ambiguous item ID.
+    Gear exact(String phrase) {
+        String query=folded(phrase);
+        if(query.isEmpty()) return null;
+        Gear hit=null;
+        for(Gear gear:catalog.values()) {
+            if(!folded(gear.label).equals(query)
+                && Arrays.stream(gear.ids).noneMatch(id->Integer.toString(id).equals(query))) continue;
+            if(hit!=null) return null;
+            hit=gear;
+        }
+        return hit;
+    }
     Step at(int no) { return steps.get(no-1); }
 
     static int chapter(Skill skill) {

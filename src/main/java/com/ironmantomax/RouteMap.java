@@ -28,7 +28,32 @@ import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
 final class RouteMap extends Overlay {
     private final Client client;
     private final WorldMapPointManager manager;
-    private final BufferedImage icon=IronmanToMaxPanel.icon();
+    private final BufferedImage icon=Pin.image(IronmanToMaxPanel.GOLD);
+    private final BufferedImage warning=Pin.image(IronmanToMaxPanel.RED);
+    final Overlay minimap=new Overlay() {
+        {
+            setPosition(OverlayPosition.DYNAMIC);
+            setLayer(OverlayLayer.ABOVE_WIDGETS);
+        }
+        @Override public Dimension render(Graphics2D g) {
+            if(!showScene || current==null || client.getCameraFocusEntity()==null) return null;
+            WorldView world=client.getTopLevelWorldView();
+            WorldPoint to=local==null?current.place.point:local;
+            if(world==null || world.isInstance() || to.getPlane()!=world.getPlane()) return null;
+            LocalPoint focus=client.getCameraFocusEntity().getCameraFocus();
+            if(focus==null || focus.getWorldView()!=WorldView.TOPLEVEL) return null;
+            Point center=Perspective.localToMinimap(client,focus);
+            if(center==null || client.getMinimapZoom()<=0) return null;
+            double fx=world.getBaseX()+focus.getX()/(double)Perspective.LOCAL_TILE_SIZE;
+            double fy=world.getBaseY()+focus.getY()/(double)Perspective.LOCAL_TILE_SIZE;
+            if((fy>6400)!=(to.getY()>6400)) return null;
+            Pin.Projection point=new Pin.Projection(to.getX()+0.5-fx,to.getY()+0.5-fy,
+                client.getMinimapZoom(),client.getCameraYawTarget());
+            Pin.mini(g,center.getX(),center.getY(),point,
+                current.place.dangerous()?IronmanToMaxPanel.RED:IronmanToMaxPanel.GOLD);
+            return null;
+        }
+    };
     private WorldMapPoint pin;
     private Target current;
     private WorldPoint local;
@@ -44,7 +69,11 @@ final class RouteMap extends Overlay {
         if(pin!=null) manager.remove(pin);
         pin=null; current=t; local=null; caption=null;
         if(t==null) return;
-        pin=new WorldMapPoint(t.place.point,icon);
+        pin=new WorldMapPoint(t.place.point,t.place.dangerous()?warning:icon) {
+            @Override public void onEdgeSnap() { setImagePoint(null); }
+            @Override public void onEdgeUnsnap() { setImagePoint(new Point(14,32)); }
+        };
+        pin.setImagePoint(new Point(14,32));
         pin.setTooltip("Ironman to Max · "+t.title+"<br>"+t.place.description()+"<br>"+t.place.coordinates());
         pin.setName("Ironman to Max · "+t.title);
         pin.setSnapToEdge(true);
@@ -119,8 +148,6 @@ final class RouteMap extends Overlay {
             Point pos=Perspective.getCanvasTextLocation(client,graphics,loc,caption,55);
             if(pos!=null) OverlayUtil.renderTextLocation(graphics,pos,caption,color);
         }
-        Point mini=Perspective.localToMinimap(client,loc);
-        if(mini!=null) OverlayUtil.renderMinimapLocation(graphics,mini,color);
         return null;
     }
 }

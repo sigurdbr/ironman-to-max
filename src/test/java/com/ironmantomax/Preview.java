@@ -1,81 +1,106 @@
 package com.ironmantomax;
 
-import java.util.*;
 import java.awt.*;
+import java.awt.geom.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import javax.imageio.ImageIO;
+import java.util.*;
 import javax.swing.*;
+import javax.imageio.ImageIO;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
+import net.runelite.api.coords.WorldPoint;
 
-/** Offline fixture. No client launch or login. */
+import static com.ironmantomax.IronmanToMaxPanel.*;
+import static com.ironmantomax.Surface.*;
+
+/** Offline fixtures use actual plugin controls, icons and target projection. No client or login. */
 public final class Preview {
+    static final Guide DATA=new Guide();
+    static final Checks CHECKS=new Checks(DATA);
+    static final int W=242,H=556,SCALE=2;
+    static final WorldPoint FROM=new WorldPoint(3230,3209,0);
+    static final WorldPoint TO=DATA.places.get("swamp").point;
+    static final Color BORDER=new Color(0x333944);
+    static final Map<Skill,Integer> LEVELS=new EnumMap<>(Skill.class);
+    static final Map<Skill,Integer> XP=new EnumMap<>(Skill.class);
     private static void arrange(Container c) {
         c.doLayout();
-        for(Component k:c.getComponents()) if(k instanceof Container) arrange((Container)k);
+        for(Component k:c.getComponents()) if(k instanceof Container)arrange((Container)k);
     }
     public static void main(String[] args) throws Exception {
         SwingUtilities.invokeAndWait(()->{
-            try {
+            try{
                 UIManager.setLookAndFeel("com.formdev.flatlaf.FlatDarkLaf");
                 make();
-            } catch(Exception e) { throw new IllegalStateException(e); }
+            }catch(Exception ex){throw new IllegalStateException(ex);}
         });
+    }
+    static IronmanToMaxPanel panel(int index) {
+        IronmanToMaxPanel panel=new IronmanToMaxPanel(DATA,(a,b,c)->{});
+        Progress p=new Progress();
+        for(int j=1;j<=4;j++)p.verify(j);
+        p.go(5);
+        Stock.Bag empty=Stock.Bag.EMPTY,yes=new Stock.Bag(Map.of(952,1L),Map.of());
+        Stock.Bag bank=index==0 ? null:index==1?yes:empty;
+        Checks.Facts facts=new Checks.Facts(Map.of(Quest.X_MARKS_THE_SPOT,QuestState.IN_PROGRESS),LEVELS,
+            new Stock(index==3?yes:empty,empty,bank,index==1,"18:42"),
+            Map.of(net.runelite.api.gameval.VarbitID.CLUEQUEST,2));
+        Target target=Target.choose(DATA,p,facts,null,true);
+        if(index==4)target=Target.search(DATA.catalog.get("spade"),DATA.at(5),facts);
+        WorldPoint player=index==3?TO:FROM;
+        Map<Skill,Integer> rates=Map.of(Skill.FISHING,72_000);
+        View view=new View(1,p,facts,XP,CHECKS.report(5,facts),target,Target.clue(DATA,facts),
+            target==null?"":target.distance(player),false,rates);
+        panel.updateView(view);
+        if(index==4)panel.inspect(DATA.catalog.get("spade"));
+        if(index==5)panel.article(Guide.chapter(Skill.FISHING),Skill.FISHING);
+        if(index==6)panel.select(2);
+        if(index==7)panel.select(1);
+        panel.setSize(W,H);
+        for(int j=0;j<5;j++)arrange(panel);
+        return panel;
+    }
+    static BufferedImage canvas(int w,int h){
+        return new BufferedImage(w*SCALE,h*SCALE,BufferedImage.TYPE_INT_RGB);
+    }
+    static Graphics2D context(BufferedImage image){
+        Graphics2D g=image.createGraphics();clean(g);
+        g.scale(SCALE,SCALE);int w=image.getWidth()/SCALE,h=image.getHeight()/SCALE;
+        g.setPaint(new GradientPaint(0,0,new Color(0x10141a),w,h,new Color(0x090c10)));
+        g.fillRect(0,0,w,h);
+        return g;
+    }
+    static void frame(Graphics2D g,int x,int y,int w,int h){
+        g.setColor(new Color(0,0,0,36));
+        for(int i=6;i>0;i-=2)g.fillRoundRect(x-i,y+4-i,w+2*i,h+2*i,18+2*i,18+2*i);
+        g.setColor(BORDER);g.fillRoundRect(x-1,y-1,w+2,h+2,22,22);
+    }
+    static void drawPanel(Graphics2D g,IronmanToMaxPanel panel,int x,int y){
+        frame(g,x,y,W,H);Graphics2D local=(Graphics2D)g.create();local.translate(x,y);
+        local.clip(new RoundRectangle2D.Double(0,0,W,H,20,20));panel.printAll(local);local.dispose();
+    }
+    static void save(String name,BufferedImage out) throws Exception{
+        ImageIO.write(out,"png",new File("build/demo/"+name+".png"));
     }
     private static void make() throws Exception {
         new File("build/demo").mkdirs();
-        Guide data=new Guide();
-        Checks checks=new Checks(data);
-        Map<Skill,Integer> lv=new EnumMap<>(Skill.class);
-        for(Skill s:Skill.values()) lv.put(s,1);
-        lv.put(Skill.HITPOINTS,10);
-        BufferedImage[] samples=new BufferedImage[3];
-        for(int i=0;i<6;i++) {
-            int code=i;
-            IronmanToMaxPanel panel=new IronmanToMaxPanel(data,(a,b,c)->{});
-            Progress p=new Progress();
-            for(int j=1;j<=4;j++) p.verify(j);
-            p.go(5);
-            Stock.Bag yes=new Stock.Bag(Map.of(952,1L),Map.of());
-            Stock.Bag bank=i==0 ? null : i==1 ? yes : Stock.Bag.EMPTY;
-            Checks.Facts facts=new Checks.Facts(Map.of(Quest.X_MARKS_THE_SPOT,QuestState.IN_PROGRESS),lv,
-                new Stock(i==3?yes:Stock.Bag.EMPTY,Stock.Bag.EMPTY,bank,true,"18:42"),
-                Map.of(net.runelite.api.gameval.VarbitID.CLUEQUEST,2));
-            Target t=Target.choose(data,p,facts,null,true);
-            View view=new View(1,p,facts,Map.of(),checks.report(5,facts),t,Target.clue(data,facts),
-                t==null?"":t.distance(new net.runelite.api.coords.WorldPoint(3222,3219,0)),false);
-            panel.updateView(view);
-            if(i==4) panel.select(2);
-            if(i==5) panel.select(1);
-            panel.setSize(242,1160);
-            for(int a=0;a<4;a++) arrange(panel);
-            BufferedImage out=new BufferedImage(242,1160,BufferedImage.TYPE_INT_RGB);
-            Graphics2D g=out.createGraphics();
-            g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            panel.printAll(g);g.dispose();
-            if(i>=1 && i<=3) samples[i-1]=out;
-            ImageIO.write(out,"png",new File("build/demo/panel"+code+".png"));
+        for(Skill s:Skill.values()){ LEVELS.put(s,1);XP.put(s,0); }
+        LEVELS.put(Skill.HITPOINTS,10);XP.put(Skill.HITPOINTS,1154);
+        LEVELS.put(Skill.FISHING,92);XP.put(Skill.FISHING,6_572_431);
+        IronmanToMaxPanel[] views=new IronmanToMaxPanel[8];
+        for(int i=0;i<views.length;i++){
+            views[i]=panel(i);
+            BufferedImage shot=canvas(W,H);
+            Graphics2D g=context(shot);views[i].printAll(g);g.dispose();save("panel"+i,shot);
         }
-        BufferedImage board=new BufferedImage(826,1320,BufferedImage.TYPE_INT_RGB);
-        Graphics2D g=board.createGraphics();
-        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        g.setColor(new Color(0x101719));g.fillRect(0,0,826,1320);
-        g.setFont(new Font("Dialog",Font.BOLD,23));g.setColor(IronmanToMaxPanel.FG);
-        g.drawString("Ironman to Max    /    X Marks the Spot",30,41);
-        g.setFont(new Font("Dialog",Font.PLAIN,14));g.setColor(IronmanToMaxPanel.MUTED);
-        g.drawString("Step 5     ·     RuneLite sidebar with simulated bank and quest data",30,69);
-        String[] labels={"In bank","Missing","In inventory"};
-        Color[] colors={IronmanToMaxPanel.BLUE,IronmanToMaxPanel.RED,IronmanToMaxPanel.GREEN};
-        for(int i=0;i<3;i++) {
-            int x=30+i*262;
-            g.setFont(new Font("Dialog",Font.BOLD,15)); g.setColor(colors[i]);
-            g.drawString(labels[i],x,104);g.fillRect(x,115,242,3);
-            g.drawImage(samples[i],x,118,null);
-        }
-        g.dispose();
-        ImageIO.write(board,"png",new File("build/demo/ironman-to-max.png"));
-        ImageIO.write(IronmanToMaxPanel.icon(),"png",new File("build/demo/icon.png"));
+        int[] chosen={1,4,5};
+        BufferedImage board=canvas(3*W+84,H+48);
+        Graphics2D g=context(board);
+        for(int i=0;i<3;i++)drawPanel(g,views[chosen[i]],24+i*(W+18),24);
+        g.dispose();save("Ironman-to-Max-Prototype",board);
+        save("icon",IronmanToMaxPanel.icon());
+        MapPreview.make(views[2]);
     }
 }

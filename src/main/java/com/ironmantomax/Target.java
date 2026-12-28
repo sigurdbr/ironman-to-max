@@ -7,7 +7,7 @@ import static net.runelite.api.gameval.VarbitID.CLUEQUEST;
 
 /** Immutable selection passed from the game thread to the map, overlay and sidebar. */
 final class Target {
-    static final int PIN=1000, CLEAR=-2, FIRST=-3, FOCUS=-4, RESUME=-5, CLUE=-6;
+    static final int PIN=1000, FIND=2000, CLEAR=-2, FIRST=-3, FOCUS=-4, RESUME=-5, CLUE=-6;
     final Guide.Place place;
     final Guide.Source source;
     final String title;
@@ -21,10 +21,27 @@ final class Target {
         return new Target(s.place,s.gear.label,s,n,manual);
     }
     static Target selected(Guide.Source source,Guide.Step step) {
+        return selected(source,step,java.util.Map.of());
+    }
+    static Target selected(Guide.Source source,Guide.Step step,java.util.Map<Quest,QuestState> quests) {
+        return item(source,needed(source.gear,step,quests),true);
+    }
+    // An intentional search can use an unchecked bank, but never treats it as empty.
+    static Guide.Need needed(Guide.Gear gear,Guide.Step step,java.util.Map<Quest,QuestState> quests) {
         int qty=1;
-        for(Guide.Pack pack:step.packs)
-            for(Guide.Need n:pack.list) if(n.gear==source.gear) qty=Math.max(qty,n.qty);
-        return item(source,new Guide.Need(source.gear,qty,false),true);
+        for(Guide.Pack pack:step.packs) {
+            if(pack.quest!=null && quests.get(pack.quest)==QuestState.FINISHED) continue;
+            for(Guide.Need n:pack.list) if(n.gear==gear) qty=Math.max(qty,n.qty);
+        }
+        return new Guide.Need(gear,qty,false);
+    }
+    static Target search(Guide.Gear gear,Guide.Step step,Checks.Facts facts) {
+        Guide.Need need=needed(gear,step,facts.quests);
+        Stock.Status state=facts.stock.check(need).status;
+        if(state!=Stock.Status.UNKNOWN && state!=Stock.Status.MISSING) return null;
+        for(Guide.Source source:gear.sources)
+            if(!source.place.dangerous()) return item(source,need,true);
+        return null;
     }
     static Target clue(Guide guide,Checks.Facts facts) {
         if(!facts.values.containsKey(CLUEQUEST) || facts.quests.get(Quest.X_MARKS_THE_SPOT)==QuestState.FINISHED)

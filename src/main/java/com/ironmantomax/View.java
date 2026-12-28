@@ -11,7 +11,7 @@ final class View {
     final Progress progress;
     final Stock stock;
     final Map<Quest,QuestState> quests;
-    final Map<Skill,Integer> levels,xp;
+    final Map<Skill,Integer> levels,xp,rates;
     final List<Checks.Result> results;
     final Target target,clue;
     final String bearing;
@@ -22,6 +22,12 @@ final class View {
     }
     View(int session,Progress progress,Checks.Facts f,Map<Skill,Integer> xp,
          List<Checks.Result> results,Target target,Target clue,String bearing,boolean paused) {
+        this(session,progress,f,xp,results,target,clue,bearing,paused,Map.of());
+    }
+    View(int session,Progress progress,Checks.Facts f,Map<Skill,Integer> xp,
+         List<Checks.Result> results,Target target,Target clue,String bearing,boolean paused,
+         Map<Skill,Integer> rates) {
+        this.rates=Map.copyOf(rates);
         this.session=session;
         this.progress=Progress.parse(progress.encode());
         this.stock=f.stock;

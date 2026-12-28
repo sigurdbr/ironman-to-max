@@ -18,11 +18,11 @@ public interface IronmanToMaxConfig extends Config {
     default boolean follow() { return true; }
 
     @ConfigItem(keyName="automaticMap",name="Pin missing items",position=3,
-        description="After a bank check, pin a source for the first missing item. You can pick a different source at any time.")
+        description="Pin a missing route item after a bank check or a source when you select an item in search.")
     default boolean automaticMap() { return true; }
 
-    @ConfigItem(keyName="scene",name="Show nearby targets",position=4,
-        description="Mark the tile and minimap when you get close to the target.")
+    @ConfigItem(keyName="scene",name="Show minimap and tile markers",position=4,
+        description="Show a directional arrow on the minimap and mark nearby destinations.")
     default boolean scene() { return true; }
 
     @ConfigItem(keyName="bankMarks",name="Highlight bank items",position=5,

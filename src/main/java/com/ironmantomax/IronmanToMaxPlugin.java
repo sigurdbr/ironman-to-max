@@ -59,6 +59,8 @@ public final class IronmanToMaxPlugin extends Plugin {
         final Map<Quest,QuestState> quests=new EnumMap<>(Quest.class);
         Map<Integer,Integer> values=Map.of();
         final Patches patches=new Patches();
+        final Pace pace=new Pace();
+        Map<Skill,Integer> rates=Map.of();
         int scanAt;
         Target target,chosen;
         boolean paused,clueOnly;
@@ -81,6 +83,7 @@ public final class IronmanToMaxPlugin extends Plugin {
         IronmanToMaxPanel p=new IronmanToMaxPanel(guide,this::command);
         map=new RouteMap(client,points);
         overlays.add(map);
+        overlays.add(map.minimap);
         overlays.add(marks);
         panel=p;
         nav=NavigationButton.builder().tooltip("Ironman to Max").icon(IronmanToMaxPanel.icon())
@@ -96,7 +99,7 @@ public final class IronmanToMaxPlugin extends Plugin {
         marks.clear();
         RouteMap old=map;
         map=null;
-        if(old!=null) overlays.remove(old);
+        if(old!=null) { overlays.remove(old); overlays.remove(old.minimap); }
         clientThread.invokeLater(() -> {
             if(old!=null) old.select(null);
             if(panel==null) play=null;
@@ -220,6 +223,9 @@ public final class IronmanToMaxPlugin extends Plugin {
                 xp.put(s,client.getSkillExperience(s));
             }
             changed |= !levels.equals(p.levels) || !xp.equals(p.xp);
+            Map<Skill,Integer> rates=p.pace.update(System.nanoTime()/1_000_000,xp);
+            changed |= !rates.equals(p.rates);
+            p.rates=rates;
             p.levels=levels; p.xp=xp;
         }
         int was=p.route.step();
@@ -298,7 +304,7 @@ public final class IronmanToMaxPlugin extends Plugin {
     private void emit(Play p) {
         Checks.Facts f=p.facts();
         Target clue=p.route.step()==5 ? Target.clue(guide,f) : null;
-        publish(new View(p.number,p.route,f,p.xp,checks.report(p.route.step(),f),p.target,clue,p.bearing,p.paused));
+        publish(new View(p.number,p.route,f,p.xp,checks.report(p.route.step(),f),p.target,clue,p.bearing,p.paused,p.rates));
     }
     private void say(Play p, boolean leaving, boolean manual) {
         if (!manual && (!settings.tips() || (leaving && p.ticks-p.lastChat<2))) return;
@@ -326,15 +332,26 @@ public final class IronmanToMaxPlugin extends Plugin {
                 if(target==Target.CLEAR) { p.resetMap(); p.paused=true; }
                 if(target==Target.RESUME) p.resetMap();
                 if(target==Target.CLUE && step==5) { p.resetMap(); p.clueOnly=true; }
-                if(target>=Target.PIN) {
+                if(target>=Target.FIND) {
+                    int index=target-Target.FIND;
+                    if(index>=guide.locations.size() || !settings.automaticMap()) return;
+                    Guide.Gear gear=guide.locations.get(index).gear;
+                    Target choice=Target.search(gear,guide.at(step),p.facts());
+                    if(choice!=null) {
+                        p.resetMap();
+                        p.chosen=choice;
+                    } else if(p.chosen!=null) {
+                        p.chosen=null;
+                    }
+                } else if(target>=Target.PIN) {
                     int index=target-Target.PIN;
                     if(index>=guide.locations.size()) return;
                     p.resetMap();
-                    p.chosen=Target.selected(guide.locations.get(index),guide.at(step));
+                    p.chosen=Target.selected(guide.locations.get(index),guide.at(step),p.quests);
                 }
                 point(p);
                 RouteMap layer=map;
-                if(layer!=null && p.target!=null && target!=Target.RESUME && !layer.focus())
+                if(layer!=null && p.target!=null && target==Target.FOCUS && !layer.focus())
                     client.addChatMessage(ChatMessageType.GAMEMESSAGE,"","[Ironman to Max] Open the matching area on the world map. "+p.target.place.description(),"");
                 emit(p);
                 return;
